@@ -1,462 +1,969 @@
-        <!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Campus & School Store — Test Run</title>
-    <style>
-      :root {
-        --bg: #f5f6f8;
-        --card: #ffffff;
-        --text: #111827;
-        --muted: #6b7280;
-        --accent: #111827;
-        --accent-2: #16a34a;
-        --border: #e5e7eb;
-      }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        background: var(--bg);
-        color: var(--text);
-        padding-bottom: 92px;
-      }
-      header {
-        position: sticky;
-        top: 0;
-        z-index: 10;
-        background: rgba(255, 255, 255, 0.94);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--border);
-        padding: 14px 16px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .brand { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.2px; }
-      .brand span { color: var(--accent-2); }
-      .badge {
-        background: #eef2ff;
-        color: #3730a3;
-        font-size: 0.72rem;
-        font-weight: 700;
-        padding: 5px 10px;
-        border-radius: 999px;
-      }
-      .hero {
-        padding: 16px 16px 6px;
-      }
-      .hero h1 { margin: 0 0 4px; font-size: 1.3rem; }
-      .hero p { margin: 0; font-size: 0.88rem; color: var(--muted); }
-      .tabs {
-        display: flex;
-        gap: 8px;
-        padding: 12px 16px;
-        overflow-x: auto;
-      }
-      .tab {
-        border: 1px solid var(--border);
-        background: var(--card);
-        color: var(--muted);
-        padding: 8px 14px;
-        border-radius: 999px;
-        font-size: 0.82rem;
-        font-weight: 600;
-        white-space: nowrap;
-        cursor: pointer;
-      }
-      .tab.active {
-        background: var(--accent);
-        color: #fff;
-        border-color: var(--accent);
-      }
-      .grid {
-        padding: 0 16px;
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-      }
-      @media (min-width: 640px) {
-        .grid { grid-template-columns: repeat(3, 1fr); }
-      }
-      .card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-      }
-      .card img {
-        width: 100%;
-        height: 150px;
-        object-fit: cover;
-        background: #e5e7eb;
-        display: block;
-      }
-      .card-body {
-        padding: 10px;
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        flex: 1;
-      }
-      .cat {
-        font-size: 0.68rem;
-        text-transform: uppercase;
-        letter-spacing: 0.4px;
-        color: var(--muted);
-        font-weight: 700;
-      }
-      .title {
-        font-size: 0.88rem;
-        font-weight: 700;
-        line-height: 1.25;
-      }
-      .price {
-        font-size: 0.95rem;
-        font-weight: 800;
-        margin-top: auto;
-      }
-      .add-btn {
-        width: 100%;
-        border: none;
-        background: var(--accent);
-        color: #fff;
-        border-radius: 9px;
-        padding: 9px;
-        font-size: 0.82rem;
-        font-weight: 700;
-        cursor: pointer;
-      }
-      .cart-bar {
-        position: fixed;
-        left: 12px;
-        right: 12px;
-        bottom: 14px;
-        background: var(--accent);
-        color: #fff;
-        border: none;
-        border-radius: 14px;
-        padding: 14px 16px;
-        font-weight: 800;
-        font-size: 0.92rem;
-        display: none;
-        justify-content: space-between;
-        align-items: center;
-        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
-        cursor: pointer;
-      }
-      .cart-bar.show { display: flex; }
-      .drawer {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: #fff;
-        border-top: 1px solid var(--border);
-        border-radius: 20px 20px 0 0;
-        padding: 18px 16px 26px;
-        transform: translateY(105%);
-        transition: transform 0.25s ease;
-        z-index: 20;
-        max-height: 80vh;
-        overflow-y: auto;
-        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.12);
-      }
-      .drawer.open { transform: translateY(0); }
-      .drawer-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 12px;
-      }
-      .close-btn {
-        background: #f3f4f6;
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 6px 10px;
-        font-weight: 600;
-      }
-      .cart-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-        padding: 10px 0;
-        border-bottom: 1px solid var(--border);
-        font-size: 0.86rem;
-      }
-      .qty-ctrl {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-      .qty-ctrl button {
-        width: 26px;
-        height: 26px;
-        border-radius: 6px;
-        border: 1px solid var(--border);
-        background: #f9fafb;
-        font-weight: 700;
-      }
-      .total-row {
-        display: flex;
-        justify-content: space-between;
-        font-size: 1rem;
-        font-weight: 800;
-        margin: 14px 0;
-      }
-      .actions {
-        display: grid;
-        gap: 8px;
-      }
-      .btn-whatsapp {
-        background: var(--accent-2);
-        color: #fff;
-        border: none;
-        border-radius: 10px;
-        padding: 12px;
-        font-size: 0.92rem;
-        font-weight: 800;
-      }
-      .btn-clear {
-        background: #f3f4f6;
-        color: var(--text);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 10px;
-        font-size: 0.85rem;
-        font-weight: 700;
-      }
-    </style>
-  </head>
-  <body>
-    <header>
-      <div class="brand">School<span>Wear</span></div>
-      <div class="badge">Test Store</div>
-    </header>
-
-    <section class="hero">
-      <h1>School Clothes & Essentials</h1>
-      <p>Tap any item to add it to your cart and test checkout.</p>
-    </section>
-
-    <div class="tabs">
-      <button class="tab active" data-cat="all">All</button>
-      <button class="tab" data-cat="uniforms">Uniforms</button>
-      <button class="tab" data-cat="footwear">Footwear</button>
-      <button class="tab" data-cat="bags">Bags</button>
-      <button class="tab" data-cat="essentials">Essentials</button>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BTC//TERM — Text-Based Bitcoin Trading & Checkout</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>BTC//TERM</strong>
+      <span class="badge">SIMULATED MODE</span>
     </div>
-
-    <main class="grid" id="grid"></main>
-
-    <button class="cart-bar" id="cartBar">
-      <span id="cartCount">0 Items</span>
-      <span id="cartTotal">₦0</span>
-    </button>
-
-    <div class="drawer" id="drawer">
-      <div class="drawer-head">
-        <strong>Your Cart</strong>
-        <button class="close-btn" id="closeDrawer">Close</button>
-      </div>
-      <div id="cartList"></div>
-      <div class="total-row">
-        <span>Total</span>
-        <strong id="drawerTotal">₦0</strong>
-      </div>
-      <div class="actions">
-        <button class="btn-whatsapp" id="checkoutBtn">Copy Order for WhatsApp</button>
-        <button class="btn-clear" id="clearBtn">Clear Cart</button>
-      </div>
+    <div class="ticker">
+      BTC/USD: <strong id="header-price">$49,772.50</strong>
     </div>
+    <div class="session-controls" id="session-controls">
+      <!-- Populated by app.js -->
+    </div>
+  </header>
 
-    <script>
-      const products = [
-        {
-          id: "p1",
-          cat: "uniforms",
-          name: "White Button-Down School Shirt",
-          price: 8500,
-          img: "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=600&q=80"
-        },
-        {
-          id: "p2",
-          cat: "uniforms",
-          name: "Navy Blue School Blazer",
-          price: 22000,
-          img: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=600&q=80"
-        },
-        {
-          id: "p3",
-          cat: "uniforms",
-          name: "Grey School Trousers / Shorts",
-          price: 11000,
-          img: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80"
-        },
-        {
-          id: "p4",
-          cat: "footwear",
-          name: "Classic Black School Shoes",
-          price: 19500,
-          img: "https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=600&q=80"
-        },
-        {
-          id: "p5",
-          cat: "footwear",
-          name: "White PE Sneakers",
-          price: 16500,
-          img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
-        },
-        {
-          id: "p6",
-          cat: "bags",
-          name: "Canvas School Backpack",
-          price: 14000,
-          img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80"
-        },
-        {
-          id: "p7",
-          cat: "essentials",
-          name: "Cotton Crew Socks (3-Pack)",
-          price: 3500,
-          img: "https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?auto=format&fit=crop&w=600&q=80"
-        },
-        {
-          id: "p8",
-          cat: "essentials",
-          name: "Plain School Polo Tee",
-          price: 7500,
-          img: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=600&q=80"
-        }
-      ];
+  <div class="layout">
+    <nav class="sidebar" aria-label="Main Menu">
+      <div class="nav-group-label">CORE</div>
+      <button class="nav-btn active" data-view="trade">[1] Trade &amp; Buy</button>
+      <button class="nav-btn" data-view="checkout">[2] Checkout</button>
 
-      let activeCat = "all";
-      const cart = new Map();
+      <div class="nav-group-label">UNIQUE MENUS</div>
+      <button class="nav-btn" data-view="convert">[3] Quick Convert</button>
+      <button class="nav-btn" data-view="orderbook">[4] Order Book</button>
+      <button class="nav-btn" data-view="dca">[5] DCA Planner</button>
+      <button class="nav-btn" data-view="fees">[6] Fee Schedule</button>
+      <button class="nav-btn" data-view="addresses">[7] Address Book</button>
+      <button class="nav-btn" data-view="activity">[8] Activity Log</button>
+      <button class="nav-btn" data-view="security">[9] Security &amp; Session</button>
+    </nav>
 
-      const gridEl = document.getElementById("grid");
-      const cartBar = document.getElementById("cartBar");
-      const drawer = document.getElementById("drawer");
+    <main class="content">
+      <div id="status-banner" class="banner hidden"></div>
+      <section id="view-container"></section>
+    </main>
+  </div>
 
-      function naira(n) {
-        return `₦${Number(n).toLocaleString()}`;
-      }
+  <!-- Simple Login Modal -->
+  <div id="login-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h2>// SIGN IN</h2>
+      <p class="muted">Demo login only. No real credentials or funds are used.</p>
+      <form id="login-form">
+        <label>
+          Username or Email
+          <input type="text" id="login-username" placeholder="satoshi@example.com" required />
+        </label>
+        <label>
+          Password
+          <input type="password" id="login-password" placeholder="••••••••" required />
+        </label>
+        <div class="row">
+          <button type="submit" class="btn primary">Log In</button>
+          <button type="button" class="btn" id="close-login-modal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-      function renderProducts() {
-        gridEl.innerHTML = "";
-        products
-          .filter(p => activeCat === "all" || p.cat === activeCat)
-          .forEach(p => {
-            const card = document.createElement("article");
-            card.className = "card";
-            card.innerHTML = `
-              <img src="${p.img}" alt="${p.name}" loading="lazy" />
-              <div class="card-body">
-                <div class="cat">${p.cat}</div>
-                <div class="title">${p.name}</div>
-                <div class="price">${naira(p.price)}</div>
-                <button class="add-btn" data-id="${p.id}">Add to Cart</button>
-              </div>
-            `;
-            gridEl.appendChild(card);
-          });
-
-        document.querySelectorAll(".add-btn").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const id = btn.dataset.id;
-            const current = cart.get(id) || 0;
-            cart.set(id, current + 1);
-            renderCart();
-          });
-        });
-      }
-
-      function renderCart() {
-        let count = 0;
-        let total = 0;
-        const rows = [];
-
-        cart.forEach((qty, id) => {
-          const item = products.find(p => p.id === id);
-          if (!item || qty <= 0) return;
-          count += qty;
-          total += item.price * qty;
-          rows.push(`
-            <div class="cart-row">
-              <div>
-                <strong>${item.name}</strong><br />
-                <span style="color:var(--muted)">${naira(item.price)} each</span>
-              </div>
-              <div class="qty-ctrl">
-                <button data-act="dec" data-id="${id}">-</button>
-                <strong>${qty}</strong>
-                <button data-act="inc" data-id="${id}">+</button>
-              </div>
-            </div>
-          `);
-        });
-
-        cartBar.classList.toggle("show", count > 0);
-        document.getElementById("cartCount").textContent = `${count} Item${count === 1 ? "" : "s"}`;
-        document.getElementById("cartTotal").textContent = naira(total);
-        document.getElementById("drawerTotal").textContent = naira(total);
-        document.getElementById("cartList").innerHTML = rows.length
-          ? rows.join("")
-          : `<p style="color:var(--muted);font-size:0.88rem;">Your cart is empty.</p>`;
-
-        document.querySelectorAll("[data-act]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const { act, id } = btn.dataset;
-            const next = (cart.get(id) || 0) + (act === "inc" ? 1 : -1);
-            if (next <= 0) cart.delete(id);
-            else cart.set(id, next);
-            renderCart();
-          });
-        });
-      }
-
-      document.querySelectorAll(".tab").forEach(tab => {
-        tab.addEventListener("click", () => {
-          document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-          tab.classList.add("active");
-          activeCat = tab.dataset.cat;
-          renderProducts();
-        });
-      });
-
-      cartBar.addEventListener("click", () => drawer.classList.add("open"));
-      document.getElementById("closeDrawer").addEventListener("click", () => drawer.classList.remove("open"));
-      document.getElementById("clearBtn").addEventListener("click", () => {
-        cart.clear();
-        drawer.classList.remove("open");
-        renderCart();
-      });
-
-      document.getElementById("checkoutBtn").addEventListener("click", () => {
-        if (!cart.size) return;
-        let total = 0;
-        const lines = ["Hi! I want to order:"];
-        cart.forEach((qty, id) => {
-          const item = products.find(p => p.id === id);
-          total += item.price * qty;
-          lines.push(`- ${qty}x ${item.name} (${naira(item.price * qty)})`);
-        });
-        lines.push(`Total: ${naira(total)}`);
-        const text = lines.join("\n");
-        navigator.clipboard?.writeText(text);
-        alert("Order copied! Paste it into WhatsApp:\n\n" + text);
-      });
-
-      renderProducts();
-      renderCart();
-    </script>
-  </body>
+  <script src="app.js"></script>
+</body>
 </html>
-Update the site to include:
-1. A sticky top navigation bar/menu with clickable links that switch between pages (or sections) cleanly without reloading or breaking the layout.
-2. On the main view, add a 4-column layout where each of the 4 panels has its own independent vertical scroll bar (fixed height, overflow-y: auto).
-3. On mobile screens, stack the panels neatly so they stay easy to scroll and tap.
-4. Keep my existing design, colors, and content intact.
+:root {
+  --bg: #0f1115;
+  --panel: #161920;
+  --border: #2a2f3a;
+  --text: #e6e8ec;
+  --muted: #8b93a7;
+  --accent: #f7931a;
+  --green: #2ebd85;
+  --red: #f6465d;
+  --font: "Courier New", Courier, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 2px 6px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+.session-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: calc(100vh - 53px);
+}
+
+.sidebar {
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-group-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 10px 6px 2px;
+  letter-spacing: 0.08em;
+}
+
+.nav-btn {
+  text-align: left;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid transparent;
+  padding: 8px 10px;
+  font-family: var(--font);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.nav-btn:hover {
+  border-color: var(--border);
+}
+
+.nav-btn.active {
+  background: #1f2430;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.content {
+  padding: 20px;
+  max-width: 920px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+h1, h2, h3 {
+  margin-top: 0;
+  font-size: 16px;
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 8px;
+}
+
+label {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+input, select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-family: var(--font);
+  font-size: 14px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.btn {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  font-family: var(--font);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--text);
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #111;
+  border-color: var(--accent);
+  font-weight: bold;
+}
+
+.btn.active-tab {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn.danger {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.banner {
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border: 1px solid var(--accent);
+  background: rgba(247, 147, 26, 0.08);
+  color: var(--accent);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+th, td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.green { color: var(--green); }
+.red { color: var(--red); }
+.muted { color: var(--muted); }
+.hidden { display: none !important; }
+
+.receipt {
+  border: 1px dashed var(--green);
+  padding: 14px;
+  background: rgba(46, 189, 133, 0.05);
+  margin-top: 12px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 20px;
+  width: 100%;
+  max-width: 380px;
+}
+
+@media (max-width: 720px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .nav-group-label {
+    width: 100%;
+    margin: 4px 0 0;
+  }
+}
+const STORAGE_KEY = "btcterm_state_v1";
+const BASE_BTC_PRICE = 49772.50; // Reference rate as of Dec 27, 2026
+
+const defaultState = {
+  price: BASE_BTC_PRICE,
+  user: null, // { name, loginTime }
+  balances: { usd: 25000.0, btc: 0.25 },
+  twoFactorEnabled: false,
+  currentView: "trade",
+  tradeDraft: {
+    side: "buy",
+    orderType: "market",
+    usdAmount: 500,
+    limitPrice: BASE_BTC_PRICE,
+    reviewed: false
+  },
+  checkoutOrder: null,
+  lastReceipt: null,
+  addresses: [
+    { label: "Cold Storage Vault", address: "bc1qdemo9x7vault0000000000000000000000" }
+  ],
+  activity: [
+    { time: new Date().toLocaleString(), type: "SYSTEM", detail: "Terminal initialized in simulated mode." }
+  ]
+};
+
+let state = loadState();
+let checkoutTimerId = null;
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved ? { ...defaultState, ...JSON.parse(saved) } : structuredClone(defaultState);
+  } catch {
+    return structuredClone(defaultState);
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function logActivity(type, detail) {
+  state.activity.unshift({
+    time: new Date().toLocaleString(),
+    type,
+    detail
+  });
+  saveState();
+}
+
+function fmtUSD(num) {
+  return "$" + Number(num).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function fmtBTC(num) {
+  return Number(num).toFixed(6) + " BTC";
+}
+
+function showBanner(msg) {
+  const el = document.getElementById("status-banner");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  setTimeout(() => el.classList.add("hidden"), 4500);
+}
+
+function renderTopbar() {
+  document.getElementById("header-price").textContent = fmtUSD(state.price);
+  const controls = document.getElementById("session-controls");
+
+  if (!state.user) {
+    controls.innerHTML = `
+      <span class="muted">STATUS: LOGGED OUT</span>
+      <button class="btn primary" id="open-login-btn">Log In</button>
+    `;
+    document.getElementById("open-login-btn").addEventListener("click", () => {
+      document.getElementById("login-modal").classList.remove("hidden");
+    });
+  } else {
+    controls.innerHTML = `
+      <span>USER: <strong>${state.user.name}</strong></span>
+      <span>USD: <strong>${fmtUSD(state.balances.usd)}</strong></span>
+      <span>BTC: <strong>${fmtBTC(state.balances.btc)}</strong></span>
+      <button class="btn danger" id="logout-btn">Log Out</button>
+    `;
+    document.getElementById("logout-btn").addEventListener("click", handleLogout);
+  }
+}
+
+function handleLogout() {
+  const name = state.user?.name || "User";
+  logActivity("AUTH", `${name} logged out.`);
+  state.user = null;
+  state.tradeDraft.reviewed = false;
+  state.checkoutOrder = null;
+  saveState();
+  renderAll();
+  showBanner("Logged out successfully. Session cleared.");
+}
+
+function requireLoginNotice() {
+  return `
+    <div class="card">
+      <h2>// AUTHENTICATION REQUIRED</h2>
+      <p>You are currently logged out. Sign in with any demo username and password to place trades, use checkout, or manage your balances.</p>
+      <p class="muted">Current Mock BTC Rate: <strong>${fmtUSD(state.price)}</strong></p>
+      <button class="btn primary" id="inline-login-btn">Log In to Continue</button>
+    </div>
+  `;
+}
+
+function renderTradeView() {
+  if (!state.user) return requireLoginNotice();
+
+  const d = state.tradeDraft;
+  const execPrice = d.orderType === "limit" ? Number(d.limitPrice) || state.price : state.price;
+  const feeRate = d.orderType === "limit" ? 0.001 : 0.0025;
+  const usd = Number(d.usdAmount) || 0;
+  const feeUsd = usd * feeRate;
+  const netUsd = d.side === "buy" ? usd + feeUsd : usd - feeUsd;
+  const btcQty = execPrice > 0 ? usd / execPrice : 0;
+
+  return `
+    <div class="card">
+      <h2>// TRADE &amp; BUY BITCOIN</h2>
+      <div class="row" style="margin-bottom: 14px;">
+        <button class="btn ${d.side === "buy" ? "active-tab" : ""}" id="side-buy">BUY BTC</button>
+        <button class="btn ${d.side === "sell" ? "active-tab" : ""}" id="side-sell">SELL BTC</button>
+        <button class="btn ${d.orderType === "market" ? "active-tab" : ""}" id="type-market">MARKET ORDER</button>
+        <button class="btn ${d.orderType === "limit" ? "active-tab" : ""}" id="type-limit">LIMIT ORDER</button>
+      </div>
+
+      <div class="grid-2">
+        <label>
+          Amount (USD)
+          <input type="number" id="trade-usd" min="10" step="10" value="${d.usdAmount}" />
+        </label>
+        ${d.orderType === "limit" ? `
+          <label>
+            Limit Price (USD per BTC)
+            <input type="number" id="trade-limit" min="1000" step="100" value="${d.limitPrice}" />
+          </label>
+        ` : `
+          <label>
+            Execution Price (Market)
+            <input type="text" value="${fmtUSD(state.price)}" disabled />
+          </label>
+        `}
+      </div>
+
+      <table>
+        <tr><th>Estimated BTC</th><td>${fmtBTC(btcQty)}</td></tr>
+        <tr><th>Fee (${(feeRate * 100).toFixed(2)}% ${d.orderType === "limit" ? "Maker" : "Taker"})</th><td>${fmtUSD(feeUsd)}</td></tr>
+        <tr><th>${d.side === "buy" ? "Total Cost" : "Net Proceeds"}</th><td><strong>${fmtUSD(netUsd)}</strong></td></tr>
+      </table>
+
+      <div class="row" style="margin-top: 14px;">
+        ${!d.reviewed ? `
+          <button class="btn primary" id="review-order-btn">Review Order</button>
+        ` : `
+          <button class="btn primary" id="confirm-order-btn">Proceed to Checkout →</button>
+          <button class="btn" id="edit-order-btn">Edit</button>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+function renderCheckoutView() {
+  if (!state.user) return requireLoginNotice();
+
+  const order = state.checkoutOrder;
+  const receiptHtml = state.lastReceipt ? `
+    <div class="receipt">
+      <h3>// ORDER RECEIPT</h3>
+      <table>
+        <tr><th>Transaction ID</th><td>${state.lastReceipt.id}</td></tr>
+        <tr><th>Action</th><td>${state.lastReceipt.side.toUpperCase()} (${state.lastReceipt.orderType.toUpperCase()})</td></tr>
+        <tr><th>BTC Amount</th><td>${fmtBTC(state.lastReceipt.btcQty)}</td></tr>
+        <tr><th>Locked Rate</th><td>${fmtUSD(state.lastReceipt.price)}</td></tr>
+        <tr><th>Payment Method</th><td>${state.lastReceipt.method}</td></tr>
+        <tr><th>Total</th><td><strong>${fmtUSD(state.lastReceipt.total)}</strong></td></tr>
+      </table>
+    </div>
+  ` : "";
+
+  if (!order) {
+    return `
+      <div class="card">
+        <h2>// CHECKOUT</h2>
+        <p class="muted">No active order queued for checkout. Start one in <strong>[1] Trade &amp; Buy</strong>.</p>
+        <button class="btn primary" id="go-to-trade-btn">Go to Trade &amp; Buy</button>
+        ${receiptHtml}
+      </div>
+    `;
+  }
+
+  return `
+    <div class="card">
+      <h2>// CHECKOUT &amp; PAYMENT</h2>
+      <p>Rate lock expires in: <strong id="checkout-timer">${order.secondsLeft}s</strong></p>
+      <table>
+        <tr><th>Order</th><td>${order.side.toUpperCase()} ${fmtBTC(order.btcQty)}</td></tr>
+        <tr><th>Locked Rate</th><td>${fmtUSD(order.price)}</td></tr>
+        <tr><th>Order Subtotal</th><td>${fmtUSD(order.usdAmount)}</td></tr>
+        <tr><th>Fee</th><td>${fmtUSD(order.feeUsd)}</td></tr>
+        <tr><th>Final Total</th><td><strong>${fmtUSD(order.total)}</strong></td></tr>
+      </table>
+
+      <label style="margin-top: 14px;">
+        Select Payment Method
+        <select id="payment-method">
+          <option value="Account Balance (Instant)">Account Balance (Instant)</option>
+          <option value="Bank Transfer (ACH/Wire)">Bank Transfer (ACH/Wire)</option>
+          <option value="Debit Card">Debit Card</option>
+          <option value="Peer-to-Peer Escrow">Peer-to-Peer Escrow</option>
+        </select>
+      </label>
+
+      <div class="row">
+        <button class="btn primary" id="complete-checkout-btn">Confirm &amp; Execute</button>
+        <button class="btn danger" id="cancel-checkout-btn">Cancel Order</button>
+      </div>
+      ${receiptHtml}
+    </div>
+  `;
+}
+
+function renderConvertView() {
+  return `
+    <div class="card">
+      <h2>// QUICK CONVERT</h2>
+      <p class="muted">Instant text calculator at current rate (${fmtUSD(state.price)} / BTC).</p>
+      <div class="grid-2">
+        <label>
+          USD Amount
+          <input type="number" id="conv-usd" value="1000" min="0" step="10" />
+        </label>
+        <label>
+          BTC Equivalent
+          <input type="number" id="conv-btc" value="${(1000 / state.price).toFixed(6)}" min="0" step="0.0001" />
+        </label>
+      </div>
+    </div>
+  `;
+}
+
+function renderOrderBookView() {
+  const rows = [-3, -2, -1, 1, 2, 3].map((step) => {
+    const p = state.price + step * 120;
+    const isAsk = step > 0;
+    const size = (Math.abs(step) * 0.42 + 0.15).toFixed(4);
+    return `
+      <tr>
+        <td class="${isAsk ? "red" : "green"}">${isAsk ? "ASK" : "BID"}</td>
+        <td>${fmtUSD(p)}</td>
+        <td>${size} BTC</td>
+        <td>${fmtUSD(p * Number(size))}</td>
+      </tr>
+    `;
+  }).join("");
+
+  return `
+    <div class="card">
+      <h2>// ORDER BOOK (MOCK LEDGER)</h2>
+      <table>
+        <thead><tr><th>SIDE</th><th>PRICE</th><th>SIZE</th><th>VALUE</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderDcaView() {
+  return `
+    <div class="card">
+      <h2>// DCA PLANNER (RECURRING BUYS)</h2>
+      <div class="grid-2">
+        <label>
+          Contribution per Interval (USD)
+          <input type="number" id="dca-amount" value="100" min="10" />
+        </label>
+        <label>
+          Frequency
+          <select id="dca-freq">
+            <option value="52">Weekly</option>
+            <option value="365">Daily</option>
+            <option value="12">Monthly</option>
+          </select>
+        </label>
+      </div>
+      <div id="dca-output" class="muted" style="margin-top: 8px;"></div>
+    </div>
+  `;
+}
+
+function renderFeesView() {
+  return `
+    <div class="card">
+      <h2>// FEE SCHEDULE</h2>
+      <table>
+        <thead><tr><th>TYPE</th><th>RATE</th><th>NOTES</th></tr></thead>
+        <tbody>
+          <tr><td>Maker (Limit Order)</td><td>0.10%</td><td>Adds liquidity to order book</td></tr>
+          <tr><td>Taker (Market Order)</td><td>0.25%</td><td>Executes immediately at spot rate</td></tr>
+          <tr><td>Network Withdrawal</td><td>0.0001 BTC</td><td>Simulated miner fee</td></tr>
+          <tr><td>P2P Escrow</td><td>0.50%</td><td>Includes dispute protection</td></tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderAddressesView() {
+  if (!state.user) return requireLoginNotice();
+
+  const rows = state.addresses.map((a, i) => `
+    <tr>
+      <td>${a.label}</td>
+      <td>${a.address}</td>
+      <td><button class="btn danger" data-del-addr="${i}">Remove</button></td>
+    </tr>
+  `).join("");
+
+  return `
+    <div class="card">
+      <h2>// ADDRESS BOOK</h2>
+      <form id="add-addr-form" class="grid-2">
+        <label>Label<input type="text" id="addr-label" placeholder="Hardware Wallet" required /></label>
+        <label>BTC Address<input type="text" id="addr-value" placeholder="bc1q..." required /></label>
+        <button type="submit" class="btn primary" style="align-self: end; margin-bottom: 12px;">Save Address</button>
+      </form>
+      <table>
+        <thead><tr><th>LABEL</th><th>ADDRESS</th><th>ACTION</th></tr></thead>
+        <tbody>${rows || `<tr><td colspan="3" class="muted">No saved addresses.</td></tr>`}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderActivityView() {
+  return `
+    <div class="card">
+      <h2>// ACTIVITY LOG</h2>
+      <label>
+        Filter Log
+        <input type="text" id="activity-filter" placeholder="Search AUTH, ORDER, CHECKOUT..." />
+      </label>
+      <table>
+        <thead><tr><th>TIME</th><th>TYPE</th><th>DETAIL</th></tr></thead>
+        <tbody id="activity-rows"></tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderSecurityView() {
+  if (!state.user) return requireLoginNotice();
+
+  return `
+    <div class="card">
+      <h2>// SECURITY &amp; SESSION</h2>
+      <table>
+        <tr><th>Active User</th><td>${state.user.name}</td></tr>
+        <tr><th>Login Time</th><td>${state.user.loginTime}</td></tr>
+        <tr><th>Mock 2FA Status</th><td class="${state.twoFactorEnabled ? "green" : "red"}">${state.twoFactorEnabled ? "ENABLED" : "DISABLED"}</td></tr>
+      </table>
+      <div class="row" style="margin-top: 14px;">
+        <button class="btn" id="toggle-2fa-btn">${state.twoFactorEnabled ? "Disable" : "Enable"} Mock 2FA</button>
+        <button class="btn danger" id="sec-logout-btn">Log Out Now</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderCurrentView() {
+  clearInterval(checkoutTimerId);
+  const container = document.getElementById("view-container");
+  const views = {
+    trade: renderTradeView,
+    checkout: renderCheckoutView,
+    convert: renderConvertView,
+    orderbook: renderOrderBookView,
+    dca: renderDcaView,
+    fees: renderFeesView,
+    addresses: renderAddressesView,
+    activity: renderActivityView,
+    security: renderSecurityView
+  };
+
+  container.innerHTML = (views[state.currentView] || renderTradeView)();
+  bindViewEvents();
+}
+
+function bindViewEvents() {
+  const inlineLogin = document.getElementById("inline-login-btn");
+  if (inlineLogin) {
+    inlineLogin.addEventListener("click", () => {
+      document.getElementById("login-modal").classList.remove("hidden");
+    });
+  }
+
+  // Trade view bindings
+  if (state.currentView === "trade" && state.user) {
+    document.getElementById("side-buy").onclick = () => { state.tradeDraft.side = "buy"; state.tradeDraft.reviewed = false; saveState(); renderCurrentView(); };
+    document.getElementById("side-sell").onclick = () => { state.tradeDraft.side = "sell"; state.tradeDraft.reviewed = false; saveState(); renderCurrentView(); };
+    document.getElementById("type-market").onclick = () => { state.tradeDraft.orderType = "market"; state.tradeDraft.reviewed = false; saveState(); renderCurrentView(); };
+    document.getElementById("type-limit").onclick = () => { state.tradeDraft.orderType = "limit"; state.tradeDraft.reviewed = false; saveState(); renderCurrentView(); };
+
+    document.getElementById("trade-usd").oninput = (e) => {
+      state.tradeDraft.usdAmount = Number(e.target.value) || 0;
+      state.tradeDraft.reviewed = false;
+      saveState();
+    };
+    const limitEl = document.getElementById("trade-limit");
+    if (limitEl) {
+      limitEl.oninput = (e) => {
+        state.tradeDraft.limitPrice = Number(e.target.value) || state.price;
+        state.tradeDraft.reviewed = false;
+        saveState();
+      };
+    }
+
+    const reviewBtn = document.getElementById("review-order-btn");
+    if (reviewBtn) {
+      reviewBtn.onclick = () => {
+        state.tradeDraft.reviewed = true;
+        saveState();
+        renderCurrentView();
+      };
+    }
+
+    const editBtn = document.getElementById("edit-order-btn");
+    if (editBtn) {
+      editBtn.onclick = () => {
+        state.tradeDraft.reviewed = false;
+        saveState();
+        renderCurrentView();
+      };
+    }
+
+    const confirmBtn = document.getElementById("confirm-order-btn");
+    if (confirmBtn) {
+      confirmBtn.onclick = () => {
+        const d = state.tradeDraft;
+        const price = d.orderType === "limit" ? Number(d.limitPrice) || state.price : state.price;
+        const feeRate = d.orderType === "limit" ? 0.001 : 0.0025;
+        const usdAmount = Number(d.usdAmount) || 0;
+        const feeUsd = usdAmount * feeRate;
+        const total = d.side === "buy" ? usdAmount + feeUsd : usdAmount - feeUsd;
+        const btcQty = price > 0 ? usdAmount / price : 0;
+
+        state.checkoutOrder = {
+          side: d.side,
+          orderType: d.orderType,
+          usdAmount,
+          feeUsd,
+          total,
+          price,
+          btcQty,
+          secondsLeft: 60
+        };
+        state.tradeDraft.reviewed = false;
+        state.currentView = "checkout";
+        logActivity("ORDER", `Queued ${d.side.toUpperCase()} for ${fmtBTC(btcQty)} at ${fmtUSD(price)}.`);
+        renderAll();
+      };
+    }
+  }
+
+  // Checkout view bindings
+  if (state.currentView === "checkout" && state.user) {
+    const goTrade = document.getElementById("go-to-trade-btn");
+    if (goTrade) {
+      goTrade.onclick = () => { state.currentView = "trade"; saveState(); renderAll(); };
+    }
+
+    if (state.checkoutOrder) {
+      checkoutTimerId = setInterval(() => {
+        if (!state.checkoutOrder) return;
+        state.checkoutOrder.secondsLeft -= 1;
+        const el = document.getElementById("checkout-timer");
+        if (el) el.textContent = `${state.checkoutOrder.secondsLeft}s`;
+        if (state.checkoutOrder.secondsLeft <= 0) {
+          state.checkoutOrder = null;
+          saveState();
+          renderCurrentView();
+          showBanner("Rate lock expired. Please start a new order.");
+        }
+      }, 1000);
+
+      document.getElementById("cancel-checkout-btn").onclick = () => {
+        state.checkoutOrder = null;
+        saveState();
+        renderCurrentView();
+        showBanner("Order cancelled.");
+      };
+
+      document.getElementById("complete-checkout-btn").onclick = () => {
+        const order = state.checkoutOrder;
+        const method = document.getElementById("payment-method").value;
+
+        if (order.side === "buy" && method.startsWith("Account Balance") && state.balances.usd < order.total) {
+          showBanner("Insufficient mock USD balance for this order.");
+          return;
+        }
+        if (order.side === "sell" && state.balances.btc < order.btcQty) {
+          showBanner("Insufficient mock BTC balance for this sale.");
+          return;
+        }
+
+        if (order.side === "buy") {
+          if (method.startsWith("Account Balance")) state.balances.usd -= order.total;
+          state.balances.btc += order.btcQty;
+        } else {
+          state.balances.btc -= order.btcQty;
+          state.balances.usd += order.total;
+        }
+
+        const txId = "TX-" + Math.random().toString(36).slice(2, 10).toUpperCase();
+        state.lastReceipt = { ...order, method, id: txId };
+        state.checkoutOrder = null;
+        logActivity("CHECKOUT", `Completed ${order.side.toUpperCase()} ${fmtBTC(order.btcQty)} via ${method} (${txId}).`);
+        renderAll();
+        showBanner(`Order confirmed! Receipt ${txId} generated.`);
+      };
+    }
+  }
+
+  // Convert view
+  if (state.currentView === "convert") {
+    const usdIn = document.getElementById("conv-usd");
+    const btcIn = document.getElementById("conv-btc");
+    usdIn.oninput = () => { btcIn.value = ((Number(usdIn.value) || 0) / state.price).toFixed(6); };
+    btcIn.oninput = () => { usdIn.value = ((Number(btcIn.value) || 0) * state.price).toFixed(2); };
+  }
+
+  // DCA view
+  if (state.currentView === "dca") {
+    const calc = () => {
+      const amt = Number(document.getElementById("dca-amount").value) || 0;
+      const freq = Number(document.getElementById("dca-freq").value) || 52;
+      const yearlyUsd = amt * freq;
+      const estBtc = yearlyUsd / state.price;
+      document.getElementById("dca-output").innerHTML =
+        `Estimated Annual Contribution: <strong>${fmtUSD(yearlyUsd)}</strong> (~<strong>${fmtBTC(estBtc)}</strong> at current mock price).`;
+    };
+    document.getElementById("dca-amount").oninput = calc;
+    document.getElementById("dca-freq").onchange = calc;
+    calc();
+  }
+
+  // Address Book view
+  if (state.currentView === "addresses" && state.user) {
+    document.getElementById("add-addr-form").onsubmit = (e) => {
+      e.preventDefault();
+      const label = document.getElementById("addr-label").value.trim();
+      const address = document.getElementById("addr-value").value.trim();
+      if (!label || !address) return;
+      state.addresses.push({ label, address });
+      logActivity("ADDRESS", `Saved withdrawal label "${label}".`);
+      renderCurrentView();
+    };
+    document.querySelectorAll("[data-del-addr]").forEach((btn) => {
+      btn.onclick = () => {
+        const idx = Number(btn.getAttribute("data-del-addr"));
+        const removed = state.addresses.splice(idx, 1)[0];
+        logActivity("ADDRESS", `Removed "${removed.label}".`);
+        renderCurrentView();
+      };
+    });
+  }
+
+  // Activity Log view
+  if (state.currentView === "activity") {
+    const renderRows = (q = "") => {
+      const filtered = state.activity.filter((a) =>
+        `${a.type} ${a.detail} ${a.time}`.toLowerCase().includes(q.toLowerCase())
+      );
+      document.getElementById("activity-rows").innerHTML = filtered.map((a) => `
+        <tr><td>${a.time}</td><td><strong>${a.type}</strong></td><td>${a.detail}</td></tr>
+      `).join("") || `<tr><td colspan="3" class="muted">No matching entries.</td></tr>`;
+    };
+    document.getElementById("activity-filter").oninput = (e) => renderRows(e.target.value);
+    renderRows();
+  }
+
+  // Security view
+  if (state.currentView === "security" && state.user) {
+    document.getElementById("toggle-2fa-btn").onclick = () => {
+      state.twoFactorEnabled = !state.twoFactorEnabled;
+      logActivity("SECURITY", `Mock 2FA ${state.twoFactorEnabled ? "enabled" : "disabled"}.`);
+      renderCurrentView();
+    };
+    document.getElementById("sec-logout-btn").onclick = handleLogout;
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll(".nav-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.view === state.currentView);
+  });
+  renderTopbar();
+  renderCurrentView();
+}
+
+// Sidebar navigation
+document.querySelectorAll(".nav-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    state.currentView = btn.dataset.view;
+    saveState();
+    renderAll();
+  });
+});
+
+// Login Modal handlers
+document.getElementById("close-login-modal").addEventListener("click", () => {
+  document.getElementById("login-modal").classList.add("hidden");
+});
+
+document.getElementById("login-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("login-username").value.trim();
+  if (!name) return;
+  state.user = { name, loginTime: new Date().toLocaleString() };
+  document.getElementById("login-modal").classList.add("hidden");
+  document.getElementById("login-form").reset();
+  logActivity("AUTH", `${name} logged in.`);
+  renderAll();
+  showBanner(`Welcome back, ${name}!`);
+});
+
+renderAll();
+# BTC//TERM
+
+A lightweight, text-based Bitcoin trading and checkout web interface designed for **GitHub Pages**.
+
+> **Disclaimer:** All balances, prices, orders, 2FA settings, and checkout receipts in this app are **100% simulated** in the browser (`localStorage`). No real funds, wallets, or API keys are used.
+
+## Features
+- **Login / Logout:** Mock session stored in `localStorage` with gated trade/checkout views.
+- **Trade & Buy Bitcoin:** Buy/Sell toggle, Market/Limit order modes, fee calculation, and Review step.
+- **Checkout Options:** Locked-in rate countdown timer, selectable payment methods, and mock transaction receipts.
+- **Unique Menu Options:** Quick Convert, Order Book, DCA Planner, Fee Schedule, Address Book, Activity Log, and Security & Session.
+
+## Run on GitHub Pages
+1. Create a new repository on GitHub and upload `index.html`, `style.css`, `app.js`, and `README.md`.
+2. Go to **Settings → Pages**.
+3. Under **Source**, select `main` branch and `/ (root)`, then click **Save**.
