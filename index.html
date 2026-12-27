@@ -1,19 +1,18 @@
-<!doctype html>
+        <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bet with Divine</title>
+    <title>Campus & School Store — Test Run</title>
     <style>
       :root {
-        --bg: #0b0e14;
-        --card: #151b26;
-        --card-2: #1c2433;
-        --accent: #00e701;
-        --accent-dim: rgba(0, 231, 1, 0.14);
-        --text: #f3f6fc;
-        --muted: #8b9bb4;
-        --border: rgba(255, 255, 255, 0.08);
+        --bg: #f5f6f8;
+        --card: #ffffff;
+        --text: #111827;
+        --muted: #6b7280;
+        --accent: #111827;
+        --accent-2: #16a34a;
+        --border: #e5e7eb;
       }
       * { box-sizing: border-box; }
       body {
@@ -27,7 +26,7 @@
         position: sticky;
         top: 0;
         z-index: 10;
-        background: rgba(11, 14, 20, 0.92);
+        background: rgba(255, 255, 255, 0.94);
         backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--border);
         padding: 14px 16px;
@@ -35,16 +34,21 @@
         align-items: center;
         justify-content: space-between;
       }
-      .brand { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.2px; }
-      .brand span { color: var(--accent); }
-      .balance {
-        background: var(--card-2);
-        border: 1px solid var(--border);
-        border-radius: 999px;
-        padding: 6px 12px;
-        font-size: 0.85rem;
+      .brand { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.2px; }
+      .brand span { color: var(--accent-2); }
+      .badge {
+        background: #eef2ff;
+        color: #3730a3;
+        font-size: 0.72rem;
         font-weight: 700;
+        padding: 5px 10px;
+        border-radius: 999px;
       }
+      .hero {
+        padding: 16px 16px 6px;
+      }
+      .hero h1 { margin: 0 0 4px; font-size: 1.3rem; }
+      .hero p { margin: 0; font-size: 0.88rem; color: var(--muted); }
       .tabs {
         display: flex;
         gap: 8px;
@@ -57,98 +61,109 @@
         color: var(--muted);
         padding: 8px 14px;
         border-radius: 999px;
-        font-size: 0.85rem;
+        font-size: 0.82rem;
         font-weight: 600;
         white-space: nowrap;
+        cursor: pointer;
       }
       .tab.active {
-        background: var(--accent-dim);
-        color: var(--accent);
+        background: var(--accent);
+        color: #fff;
         border-color: var(--accent);
       }
-      .matches {
+      .grid {
         padding: 0 16px;
         display: grid;
+        grid-template-columns: repeat(2, 1fr);
         gap: 12px;
       }
-      .match {
+      @media (min-width: 640px) {
+        .grid { grid-template-columns: repeat(3, 1fr); }
+      }
+      .card {
         background: var(--card);
         border: 1px solid var(--border);
         border-radius: 14px;
-        padding: 14px;
-      }
-      .meta {
-        display: flex;
-        justify-content: space-between;
-        font-size: 0.75rem;
-        color: var(--muted);
-        margin-bottom: 8px;
-      }
-      .live { color: #ff5c5c; font-weight: 700; }
-      .teams {
-        font-size: 1rem;
-        font-weight: 700;
-        margin-bottom: 12px;
-      }
-      .odds {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
-      }
-      .odds.two { grid-template-columns: repeat(2, 1fr); }
-      .odd-btn {
-        background: var(--card-2);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 10px 6px;
-        color: var(--text);
+        overflow: hidden;
         display: flex;
         flex-direction: column;
-        align-items: center;
-        gap: 2px;
-        font-size: 0.85rem;
+      }
+      .card img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        background: #e5e7eb;
+        display: block;
+      }
+      .card-body {
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1;
+      }
+      .cat {
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+      .price {
+        font-size: 0.95rem;
+        font-weight: 800;
+        margin-top: auto;
+      }
+      .add-btn {
+        width: 100%;
+        border: none;
+        background: var(--accent);
+        color: #fff;
+        border-radius: 9px;
+        padding: 9px;
+        font-size: 0.82rem;
+        font-weight: 700;
         cursor: pointer;
       }
-      .odd-btn small { color: var(--muted); font-size: 0.7rem; }
-      .odd-btn strong { font-size: 0.95rem; }
-      .odd-btn.selected {
-        background: var(--accent);
-        color: #071207;
-        border-color: var(--accent);
-      }
-      .odd-btn.selected small { color: #071207; }
-      .slip-bar {
+      .cart-bar {
         position: fixed;
         left: 12px;
         right: 12px;
         bottom: 14px;
         background: var(--accent);
-        color: #071207;
+        color: #fff;
         border: none;
         border-radius: 14px;
         padding: 14px 16px;
         font-weight: 800;
-        font-size: 0.95rem;
+        font-size: 0.92rem;
         display: none;
         justify-content: space-between;
         align-items: center;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+        cursor: pointer;
       }
-      .slip-bar.show { display: flex; }
+      .cart-bar.show { display: flex; }
       .drawer {
         position: fixed;
         left: 0;
         right: 0;
         bottom: 0;
-        background: #121822;
+        background: #fff;
         border-top: 1px solid var(--border);
         border-radius: 20px 20px 0 0;
         padding: 18px 16px 26px;
         transform: translateY(105%);
         transition: transform 0.25s ease;
         z-index: 20;
-        max-height: 75vh;
+        max-height: 80vh;
         overflow-y: auto;
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.12);
       }
       .drawer.open { transform: translateY(0); }
       .drawer-head {
@@ -158,226 +173,285 @@
         margin-bottom: 12px;
       }
       .close-btn {
-        background: var(--card-2);
-        color: var(--text);
+        background: #f3f4f6;
         border: 1px solid var(--border);
         border-radius: 8px;
         padding: 6px 10px;
+        font-weight: 600;
       }
-      .pick-row {
+      .cart-row {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 10px 12px;
-        margin-bottom: 8px;
-        font-size: 0.85rem;
-      }
-      .pick-row small { color: var(--muted); display: block; }
-      .stake-box {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin: 12px 0;
         gap: 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.86rem;
       }
-      .stake-box input {
-        width: 120px;
-        background: var(--card);
+      .qty-ctrl {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .qty-ctrl button {
+        width: 26px;
+        height: 26px;
+        border-radius: 6px;
         border: 1px solid var(--border);
-        border-radius: 8px;
-        color: var(--text);
-        padding: 8px 10px;
-        font-size: 0.95rem;
+        background: #f9fafb;
         font-weight: 700;
-        text-align: right;
       }
-      .summary {
-        font-size: 0.9rem;
-        color: var(--muted);
-        display: grid;
-        gap: 6px;
-        margin-bottom: 12px;
-      }
-      .summary div { display: flex; justify-content: space-between; }
-      .summary strong { color: var(--text); }
-      .clear-btn {
-        width: 100%;
-        padding: 12px;
-        border-radius: 10px;
-        border: none;
-        background: var(--accent);
-        color: #071207;
+      .total-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1rem;
         font-weight: 800;
-        font-size: 0.95rem;
+        margin: 14px 0;
+      }
+      .actions {
+        display: grid;
+        gap: 8px;
+      }
+      .btn-whatsapp {
+        background: var(--accent-2);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 12px;
+        font-size: 0.92rem;
+        font-weight: 800;
+      }
+      .btn-clear {
+        background: #f3f4f6;
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px;
+        font-size: 0.85rem;
+        font-weight: 700;
       }
     </style>
   </head>
   <body>
     <header>
-      <div class="brand">Bet with <span>Divine</span></div>
-      <div class="balance">Demo Slip</div>
+      <div class="brand">School<span>Wear</span></div>
+      <div class="badge">Test Store</div>
     </header>
 
+    <section class="hero">
+      <h1>School Clothes & Essentials</h1>
+      <p>Tap any item to add it to your cart and test checkout.</p>
+    </section>
+
     <div class="tabs">
-      <button class="tab active" data-filter="all">All Sports</button>
-      <button class="tab" data-filter="football">Football</button>
-      <button class="tab" data-filter="mma">MMA</button>
+      <button class="tab active" data-cat="all">All</button>
+      <button class="tab" data-cat="uniforms">Uniforms</button>
+      <button class="tab" data-cat="footwear">Footwear</button>
+      <button class="tab" data-cat="bags">Bags</button>
+      <button class="tab" data-cat="essentials">Essentials</button>
     </div>
 
-    <main class="matches" id="matches"></main>
+    <main class="grid" id="grid"></main>
 
-    <button class="slip-bar" id="slipBar">
-      <span id="slipCount">0 Picks</span>
-      <span id="slipOdds">1.00x</span>
+    <button class="cart-bar" id="cartBar">
+      <span id="cartCount">0 Items</span>
+      <span id="cartTotal">₦0</span>
     </button>
 
     <div class="drawer" id="drawer">
       <div class="drawer-head">
-        <strong>Bet Slip</strong>
+        <strong>Your Cart</strong>
         <button class="close-btn" id="closeDrawer">Close</button>
       </div>
-      <div id="pickList"></div>
-      <div class="stake-box">
-        <label for="stake">Stake (₦)</label>
-        <input id="stake" type="number" min="100" value="1000" />
+      <div id="cartList"></div>
+      <div class="total-row">
+        <span>Total</span>
+        <strong id="drawerTotal">₦0</strong>
       </div>
-      <div class="summary">
-        <div><span>Total Odds</span><strong id="totalOdds">1.00</strong></div>
-        <div><span>Potential Return</span><strong id="payout">₦0</strong></div>
+      <div class="actions">
+        <button class="btn-whatsapp" id="checkoutBtn">Copy Order for WhatsApp</button>
+        <button class="btn-clear" id="clearBtn">Clear Cart</button>
       </div>
-      <button class="clear-btn" id="clearSlip">Clear Slip</button>
     </div>
 
     <script>
-      const games = [
+      const products = [
         {
-          id: "g1",
-          sport: "football",
-          league: "Premier League",
-          time: "LIVE 62'",
-          live: true,
-          teams: "Arsenal vs Chelsea",
-          options: [
-            { label: "1", odd: 1.85 },
-            { label: "X", odd: 3.40 },
-            { label: "2", odd: 4.10 }
-          ]
+          id: "p1",
+          cat: "uniforms",
+          name: "White Button-Down School Shirt",
+          price: 8500,
+          img: "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=600&q=80"
         },
         {
-          id: "g2",
-          sport: "football",
-          league: "La Liga",
-          time: "Today • 20:00",
-          live: false,
-          teams: "Real Madrid vs Barcelona",
-          options: [
-            { label: "1", odd: 2.15 },
-            { label: "X", odd: 3.60 },
-            { label: "2", odd: 3.10 }
-          ]
+          id: "p2",
+          cat: "uniforms",
+          name: "Navy Blue School Blazer",
+          price: 22000,
+          img: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=600&q=80"
         },
         {
-          id: "g3",
-          sport: "mma",
-          league: "UFC Main Event",
-          time: "Tomorrow • 03:00",
-          live: false,
-          teams: "Fighter A vs Fighter B",
-          options: [
-            { label: "Fighter A", odd: 1.65 },
-            { label: "Fighter B", odd: 2.25 }
-          ]
+          id: "p3",
+          cat: "uniforms",
+          name: "Grey School Trousers / Shorts",
+          price: 11000,
+          img: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: "p4",
+          cat: "footwear",
+          name: "Classic Black School Shoes",
+          price: 19500,
+          img: "https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: "p5",
+          cat: "footwear",
+          name: "White PE Sneakers",
+          price: 16500,
+          img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: "p6",
+          cat: "bags",
+          name: "Canvas School Backpack",
+          price: 14000,
+          img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: "p7",
+          cat: "essentials",
+          name: "Cotton Crew Socks (3-Pack)",
+          price: 3500,
+          img: "https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: "p8",
+          cat: "essentials",
+          name: "Plain School Polo Tee",
+          price: 7500,
+          img: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=600&q=80"
         }
       ];
 
-      let filter = "all";
-      const slip = new Map();
+      let activeCat = "all";
+      const cart = new Map();
 
-      const matchesEl = document.getElementById("matches");
-      const slipBar = document.getElementById("slipBar");
+      const gridEl = document.getElementById("grid");
+      const cartBar = document.getElementById("cartBar");
       const drawer = document.getElementById("drawer");
-      const stakeEl = document.getElementById("stake");
 
-      function renderMatches() {
-        matchesEl.innerHTML = "";
-        games
-          .filter(g => filter === "all" || g.sport === filter)
-          .forEach(g => {
-            const card = document.createElement("section");
-            card.className = "match";
-            const picked = slip.get(g.id);
+      function naira(n) {
+        return `₦${Number(n).toLocaleString()}`;
+      }
+
+      function renderProducts() {
+        gridEl.innerHTML = "";
+        products
+          .filter(p => activeCat === "all" || p.cat === activeCat)
+          .forEach(p => {
+            const card = document.createElement("article");
+            card.className = "card";
             card.innerHTML = `
-              <div class="meta">
-                <span>${g.league}</span>
-                <span class="${g.live ? "live" : ""}">${g.time}</span>
-              </div>
-              <div class="teams">${g.teams}</div>
-              <div class="odds ${g.options.length === 2 ? "two" : ""}">
-                ${g.options.map(o => `
-                  <button class="odd-btn ${picked && picked.label === o.label ? "selected" : ""}"
-                    data-id="${g.id}" data-label="${o.label}" data-odd="${o.odd}">
-                    <small>${o.label}</small>
-                    <strong>${o.odd.toFixed(2)}</strong>
-                  </button>
-                `).join("")}
+              <img src="${p.img}" alt="${p.name}" loading="lazy" />
+              <div class="card-body">
+                <div class="cat">${p.cat}</div>
+                <div class="title">${p.name}</div>
+                <div class="price">${naira(p.price)}</div>
+                <button class="add-btn" data-id="${p.id}">Add to Cart</button>
               </div>
             `;
-            matchesEl.appendChild(card);
+            gridEl.appendChild(card);
           });
 
-        document.querySelectorAll(".odd-btn").forEach(btn => {
+        document.querySelectorAll(".add-btn").forEach(btn => {
           btn.addEventListener("click", () => {
-            const { id, label, odd } = btn.dataset;
-            const game = games.find(x => x.id === id);
-            const current = slip.get(id);
-            if (current && current.label === label) slip.delete(id);
-            else slip.set(id, { teams: game.teams, label, odd: Number(odd) });
-            renderMatches();
-            renderSlip();
+            const id = btn.dataset.id;
+            const current = cart.get(id) || 0;
+            cart.set(id, current + 1);
+            renderCart();
           });
         });
       }
 
-      function renderSlip() {
-        const items = Array.from(slip.values());
-        const total = items.reduce((acc, p) => acc * p.odd, 1);
-        const stake = Number(stakeEl.value) || 0;
+      function renderCart() {
+        let count = 0;
+        let total = 0;
+        const rows = [];
 
-        slipBar.classList.toggle("show", items.length > 0);
-        document.getElementById("slipCount").textContent = `${items.length} Pick${items.length === 1 ? "" : "s"}`;
-        document.getElementById("slipOdds").textContent = `${total.toFixed(2)}x`;
-        document.getElementById("totalOdds").textContent = total.toFixed(2);
-        document.getElementById("payout").textContent = `₦${Math.round(stake * total).toLocaleString()}`;
+        cart.forEach((qty, id) => {
+          const item = products.find(p => p.id === id);
+          if (!item || qty <= 0) return;
+          count += qty;
+          total += item.price * qty;
+          rows.push(`
+            <div class="cart-row">
+              <div>
+                <strong>${item.name}</strong><br />
+                <span style="color:var(--muted)">${naira(item.price)} each</span>
+              </div>
+              <div class="qty-ctrl">
+                <button data-act="dec" data-id="${id}">-</button>
+                <strong>${qty}</strong>
+                <button data-act="inc" data-id="${id}">+</button>
+              </div>
+            </div>
+          `);
+        });
 
-        document.getElementById("pickList").innerHTML = items.length
-          ? items.map(p => `<div class="pick-row"><div><strong>${p.label}</strong><small>${p.teams}</small></div><strong>${p.odd.toFixed(2)}</strong></div>`).join("")
-          : `<p style="color:var(--muted);font-size:0.85rem;">Tap any odd to add a pick.</p>`;
+        cartBar.classList.toggle("show", count > 0);
+        document.getElementById("cartCount").textContent = `${count} Item${count === 1 ? "" : "s"}`;
+        document.getElementById("cartTotal").textContent = naira(total);
+        document.getElementById("drawerTotal").textContent = naira(total);
+        document.getElementById("cartList").innerHTML = rows.length
+          ? rows.join("")
+          : `<p style="color:var(--muted);font-size:0.88rem;">Your cart is empty.</p>`;
+
+        document.querySelectorAll("[data-act]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const { act, id } = btn.dataset;
+            const next = (cart.get(id) || 0) + (act === "inc" ? 1 : -1);
+            if (next <= 0) cart.delete(id);
+            else cart.set(id, next);
+            renderCart();
+          });
+        });
       }
 
       document.querySelectorAll(".tab").forEach(tab => {
         tab.addEventListener("click", () => {
           document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
           tab.classList.add("active");
-          filter = tab.dataset.filter;
-          renderMatches();
+          activeCat = tab.dataset.cat;
+          renderProducts();
         });
       });
 
-      slipBar.addEventListener("click", () => drawer.classList.add("open"));
+      cartBar.addEventListener("click", () => drawer.classList.add("open"));
       document.getElementById("closeDrawer").addEventListener("click", () => drawer.classList.remove("open"));
-      document.getElementById("clearSlip").addEventListener("click", () => {
-        slip.clear();
+      document.getElementById("clearBtn").addEventListener("click", () => {
+        cart.clear();
         drawer.classList.remove("open");
-        renderMatches();
-        renderSlip();
+        renderCart();
       });
-      stakeEl.addEventListener("input", renderSlip);
 
-      renderMatches();
-      renderSlip();
+      document.getElementById("checkoutBtn").addEventListener("click", () => {
+        if (!cart.size) return;
+        let total = 0;
+        const lines = ["Hi! I want to order:"];
+        cart.forEach((qty, id) => {
+          const item = products.find(p => p.id === id);
+          total += item.price * qty;
+          lines.push(`- ${qty}x ${item.name} (${naira(item.price * qty)})`);
+        });
+        lines.push(`Total: ${naira(total)}`);
+        const text = lines.join("\n");
+        navigator.clipboard?.writeText(text);
+        alert("Order copied! Paste it into WhatsApp:\n\n" + text);
+      });
+
+      renderProducts();
+      renderCart();
     </script>
   </body>
 </html>
