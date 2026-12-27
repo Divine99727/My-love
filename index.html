@@ -3,34 +3,381 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Love</title>
+    <title>Bet with Divine</title>
     <style>
+      :root {
+        --bg: #0b0e14;
+        --card: #151b26;
+        --card-2: #1c2433;
+        --accent: #00e701;
+        --accent-dim: rgba(0, 231, 1, 0.14);
+        --text: #f3f6fc;
+        --muted: #8b9bb4;
+        --border: rgba(255, 255, 255, 0.08);
+      }
+      * { box-sizing: border-box; }
       body {
         margin: 0;
-        font-family: system-ui, -apple-system, sans-serif;
-        background: #120d14;
-        color: #fff6fa;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        padding-bottom: 92px;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(11, 14, 20, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.2px; }
+      .brand span { color: var(--accent); }
+      .balance {
+        background: var(--card-2);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+      .tabs {
+        display: flex;
+        gap: 8px;
+        padding: 12px 16px;
+        overflow-x: auto;
+      }
+      .tab {
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--muted);
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .tab.active {
+        background: var(--accent-dim);
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      .matches {
+        padding: 0 16px;
         display: grid;
-        place-items: center;
-        min-height: 100svh;
-        padding: 24px;
+        gap: 12px;
       }
-      main {
-        max-width: 460px;
-        text-align: center;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        border-radius: 18px;
-        padding: 32px 24px;
+      .match {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px;
       }
-      h1 { margin: 0 0 12px; font-size: 2rem; }
-      p { margin: 0; line-height: 1.6; color: #f3d9e6; }
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      .live { color: #ff5c5c; font-weight: 700; }
+      .teams {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      .odds {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .odds.two { grid-template-columns: repeat(2, 1fr); }
+      .odd-btn {
+        background: var(--card-2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 6px;
+        color: var(--text);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+      .odd-btn small { color: var(--muted); font-size: 0.7rem; }
+      .odd-btn strong { font-size: 0.95rem; }
+      .odd-btn.selected {
+        background: var(--accent);
+        color: #071207;
+        border-color: var(--accent);
+      }
+      .odd-btn.selected small { color: #071207; }
+      .slip-bar {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: 14px;
+        background: var(--accent);
+        color: #071207;
+        border: none;
+        border-radius: 14px;
+        padding: 14px 16px;
+        font-weight: 800;
+        font-size: 0.95rem;
+        display: none;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      }
+      .slip-bar.show { display: flex; }
+      .drawer {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #121822;
+        border-top: 1px solid var(--border);
+        border-radius: 20px 20px 0 0;
+        padding: 18px 16px 26px;
+        transform: translateY(105%);
+        transition: transform 0.25s ease;
+        z-index: 20;
+        max-height: 75vh;
+        overflow-y: auto;
+      }
+      .drawer.open { transform: translateY(0); }
+      .drawer-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .close-btn {
+        background: var(--card-2);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 6px 10px;
+      }
+      .pick-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-bottom: 8px;
+        font-size: 0.85rem;
+      }
+      .pick-row small { color: var(--muted); display: block; }
+      .stake-box {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 12px 0;
+        gap: 10px;
+      }
+      .stake-box input {
+        width: 120px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text);
+        padding: 8px 10px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        text-align: right;
+      }
+      .summary {
+        font-size: 0.9rem;
+        color: var(--muted);
+        display: grid;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .summary div { display: flex; justify-content: space-between; }
+      .summary strong { color: var(--text); }
+      .clear-btn {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        background: var(--accent);
+        color: #071207;
+        font-weight: 800;
+        font-size: 0.95rem;
+      }
     </style>
   </head>
   <body>
-    <main>
-      <h1>Welcome Home</h1>
-      <p>BetwithDivine.</p>
-    </main>
+    <header>
+      <div class="brand">Bet with <span>Divine</span></div>
+      <div class="balance">Demo Slip</div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-filter="all">All Sports</button>
+      <button class="tab" data-filter="football">Football</button>
+      <button class="tab" data-filter="mma">MMA</button>
+    </div>
+
+    <main class="matches" id="matches"></main>
+
+    <button class="slip-bar" id="slipBar">
+      <span id="slipCount">0 Picks</span>
+      <span id="slipOdds">1.00x</span>
+    </button>
+
+    <div class="drawer" id="drawer">
+      <div class="drawer-head">
+        <strong>Bet Slip</strong>
+        <button class="close-btn" id="closeDrawer">Close</button>
+      </div>
+      <div id="pickList"></div>
+      <div class="stake-box">
+        <label for="stake">Stake (₦)</label>
+        <input id="stake" type="number" min="100" value="1000" />
+      </div>
+      <div class="summary">
+        <div><span>Total Odds</span><strong id="totalOdds">1.00</strong></div>
+        <div><span>Potential Return</span><strong id="payout">₦0</strong></div>
+      </div>
+      <button class="clear-btn" id="clearSlip">Clear Slip</button>
+    </div>
+
+    <script>
+      const games = [
+        {
+          id: "g1",
+          sport: "football",
+          league: "Premier League",
+          time: "LIVE 62'",
+          live: true,
+          teams: "Arsenal vs Chelsea",
+          options: [
+            { label: "1", odd: 1.85 },
+            { label: "X", odd: 3.40 },
+            { label: "2", odd: 4.10 }
+          ]
+        },
+        {
+          id: "g2",
+          sport: "football",
+          league: "La Liga",
+          time: "Today • 20:00",
+          live: false,
+          teams: "Real Madrid vs Barcelona",
+          options: [
+            { label: "1", odd: 2.15 },
+            { label: "X", odd: 3.60 },
+            { label: "2", odd: 3.10 }
+          ]
+        },
+        {
+          id: "g3",
+          sport: "mma",
+          league: "UFC Main Event",
+          time: "Tomorrow • 03:00",
+          live: false,
+          teams: "Fighter A vs Fighter B",
+          options: [
+            { label: "Fighter A", odd: 1.65 },
+            { label: "Fighter B", odd: 2.25 }
+          ]
+        }
+      ];
+
+      let filter = "all";
+      const slip = new Map();
+
+      const matchesEl = document.getElementById("matches");
+      const slipBar = document.getElementById("slipBar");
+      const drawer = document.getElementById("drawer");
+      const stakeEl = document.getElementById("stake");
+
+      function renderMatches() {
+        matchesEl.innerHTML = "";
+        games
+          .filter(g => filter === "all" || g.sport === filter)
+          .forEach(g => {
+            const card = document.createElement("section");
+            card.className = "match";
+            const picked = slip.get(g.id);
+            card.innerHTML = `
+              <div class="meta">
+                <span>${g.league}</span>
+                <span class="${g.live ? "live" : ""}">${g.time}</span>
+              </div>
+              <div class="teams">${g.teams}</div>
+              <div class="odds ${g.options.length === 2 ? "two" : ""}">
+                ${g.options.map(o => `
+                  <button class="odd-btn ${picked && picked.label === o.label ? "selected" : ""}"
+                    data-id="${g.id}" data-label="${o.label}" data-odd="${o.odd}">
+                    <small>${o.label}</small>
+                    <strong>${o.odd.toFixed(2)}</strong>
+                  </button>
+                `).join("")}
+              </div>
+            `;
+            matchesEl.appendChild(card);
+          });
+
+        document.querySelectorAll(".odd-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const { id, label, odd } = btn.dataset;
+            const game = games.find(x => x.id === id);
+            const current = slip.get(id);
+            if (current && current.label === label) slip.delete(id);
+            else slip.set(id, { teams: game.teams, label, odd: Number(odd) });
+            renderMatches();
+            renderSlip();
+          });
+        });
+      }
+
+      function renderSlip() {
+        const items = Array.from(slip.values());
+        const total = items.reduce((acc, p) => acc * p.odd, 1);
+        const stake = Number(stakeEl.value) || 0;
+
+        slipBar.classList.toggle("show", items.length > 0);
+        document.getElementById("slipCount").textContent = `${items.length} Pick${items.length === 1 ? "" : "s"}`;
+        document.getElementById("slipOdds").textContent = `${total.toFixed(2)}x`;
+        document.getElementById("totalOdds").textContent = total.toFixed(2);
+        document.getElementById("payout").textContent = `₦${Math.round(stake * total).toLocaleString()}`;
+
+        document.getElementById("pickList").innerHTML = items.length
+          ? items.map(p => `<div class="pick-row"><div><strong>${p.label}</strong><small>${p.teams}</small></div><strong>${p.odd.toFixed(2)}</strong></div>`).join("")
+          : `<p style="color:var(--muted);font-size:0.85rem;">Tap any odd to add a pick.</p>`;
+      }
+
+      document.querySelectorAll(".tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          filter = tab.dataset.filter;
+          renderMatches();
+        });
+      });
+
+      slipBar.addEventListener("click", () => drawer.classList.add("open"));
+      document.getElementById("closeDrawer").addEventListener("click", () => drawer.classList.remove("open"));
+      document.getElementById("clearSlip").addEventListener("click", () => {
+        slip.clear();
+        drawer.classList.remove("open");
+        renderMatches();
+        renderSlip();
+      });
+      stakeEl.addEventListener("input", renderSlip);
+
+      renderMatches();
+      renderSlip();
+    </script>
   </body>
 </html>
