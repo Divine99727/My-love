@@ -3,583 +3,505 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BITVAULT — Crypto Trading & Checkout</title>
+  <title>VertoPay — Coin &amp; Rate Hub</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- AUTH SCREEN (Shown when signed out) -->
-  <div id="auth-screen" class="auth-wrapper">
-    <div class="auth-card">
-      <div class="brand-hero">
-        <div class="app-logo lg" aria-hidden="true">
-          <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
-            <rect width="40" height="40" rx="10" fill="#F7931A"/>
-            <path d="M16 11h6.5a4.5 4.5 0 0 1 0 9H16v-9zm0 9h7.5a4.5 4.5 0 0 1 0 9H16v-9z" fill="#0B0E11"/>
-            <rect x="18" y="8" width="2.2" height="3" fill="#0B0E11"/>
-            <rect x="22" y="8" width="2.2" height="3" fill="#0B0E11"/>
-            <rect x="18" y="29" width="2.2" height="3" fill="#0B0E11"/>
-            <rect x="22" y="29" width="2.2" height="3" fill="#0B0E11"/>
-          </svg>
-        </div>
-        <div>
-          <h1 class="brand-title">BITVAULT</h1>
-          <p class="muted small">Multi-Asset Crypto Dashboard</p>
-        </div>
-      </div>
-
-      <div class="auth-tabs">
-        <button class="auth-tab active" data-auth-mode="signin">Sign In</button>
-        <button class="auth-tab" data-auth-mode="signup">Create Account</button>
-      </div>
-
-      <form id="auth-form">
-        <div id="name-field" class="hidden">
-          <label>Full Name
-            <input type="text" id="auth-name" placeholder="Alex Mercer" />
+  <div class="phone-frame">
+    <!-- SIGN IN / SIGN OUT OVERLAY -->
+    <div id="auth-overlay" class="auth-overlay">
+      <div class="auth-card">
+        <div class="auth-logo">VP</div>
+        <h2>Sign in to continue</h2>
+        <p class="muted">Access your NGN balance, clickable coin rates, and checkout.</p>
+        <form id="auth-form">
+          <label>Name
+            <input type="text" id="auth-name" placeholder="Confidence Prince" required />
           </label>
-        </div>
-        <label>Email Address
-          <input type="email" id="auth-email" placeholder="you@domain.com" required />
-        </label>
-        <label>Password
-          <input type="password" id="auth-password" placeholder="Enter password" required minlength="4" />
-        </label>
-        <button type="submit" class="btn primary full" id="auth-submit-btn">Sign In to Dashboard</button>
-      </form>
-      <p class="muted tiny center" style="margin-top:14px;">
-        Demo environment for GitHub Pages. Accounts and balances persist locally in your browser.
-      </p>
+          <label>Email
+            <input type="email" id="auth-email" placeholder="you@example.com" required />
+          </label>
+          <button type="submit" class="btn-orange full">Sign In</button>
+        </form>
+      </div>
     </div>
-  </div>
 
-  <!-- MAIN APP DASHBOARD (Shown when signed in) -->
-  <div id="app-shell" class="app-shell hidden">
-    <aside class="sidebar">
-      <div class="brand-row">
-        <div class="app-logo" aria-hidden="true">
-          <svg viewBox="0 0 40 40" width="28" height="28" fill="none">
-            <rect width="40" height="40" rx="10" fill="#F7931A"/>
-            <path d="M16 11h6.5a4.5 4.5 0 0 1 0 9H16v-9zm0 9h7.5a4.5 4.5 0 0 1 0 9H16v-9z" fill="#0B0E11"/>
-            <rect x="18" y="8" width="2.2" height="3" fill="#0B0E11"/>
-            <rect x="22" y="8" width="2.2" height="3" fill="#0B0E11"/>
-            <rect x="18" y="29" width="2.2" height="3" fill="#0B0E11"/>
-            <rect x="22" y="29" width="2.2" height="3" fill="#0B0E11"/>
-          </svg>
-        </div>
-        <span class="brand-name">BITVAULT</span>
-      </div>
-
-      <nav class="nav-list">
-        <button class="nav-item active" data-view="dashboard">📊 Dashboard</button>
-        <button class="nav-item" data-view="markets">🪙 All Coins</button>
-        <button class="nav-item" data-view="trade">⚡ Trade / Buy</button>
-        <button class="nav-item" data-view="checkout">💳 Checkout</button>
-        <button class="nav-item" data-view="convert">🔄 Quick Convert</button>
-        <button class="nav-item" data-view="wallet">👛 Portfolio &amp; Addresses</button>
-        <button class="nav-item" data-view="activity">🧾 Activity Log</button>
-        <button class="nav-item" data-view="security">🔐 Security</button>
-      </nav>
-
-      <div class="sidebar-footer">
-        <div class="user-pill">
-          <div class="avatar" id="user-avatar">A</div>
-          <div class="user-meta">
-            <strong id="user-display-name">Trader</strong>
-            <span class="muted tiny" id="user-display-email">trader@bitvault.app</span>
+    <!-- MAIN APP -->
+    <div id="app-main" class="app-main hidden">
+      <header class="mint-header">
+        <div class="user-row">
+          <div class="avatar-circle" id="header-avatar">CP</div>
+          <div>
+            <div class="greeting" id="header-greeting">Hi, Confidence Prince</div>
+            <div class="sub-greeting">Welcome back</div>
           </div>
         </div>
-        <button class="btn danger full" id="signout-btn">Sign Out</button>
-      </div>
-    </aside>
-
-    <div class="main-area">
-      <header class="topbar">
-        <div class="topbar-title">
-          <h2 id="page-title">Dashboard</h2>
-          <span class="live-dot">● LIVE MARKET UI</span>
-        </div>
-        <div class="topbar-stats">
-          <div class="stat-chip">
-            <span class="muted tiny">USD BALANCE</span>
-            <strong id="top-usd">$25,000.00</strong>
-          </div>
-          <div class="stat-chip">
-            <span class="muted tiny">PORTFOLIO VALUE</span>
-            <strong id="top-portfolio">$0.00</strong>
-          </div>
+        <div class="header-actions">
+          <button class="icon-pill bell-btn" id="reward-pill" title="Rewards">
+            🔔<span class="badge-count">99+</span>
+          </button>
+          <span class="country-pill">🌐 Nigeria</span>
         </div>
       </header>
 
-      <div id="toast" class="toast hidden"></div>
-      <main id="view-root" class="view-root"></main>
+      <section class="balance-card">
+        <div class="balance-top">
+          <span>Available income <button class="eye-btn" id="toggle-balance" aria-label="Toggle balance">👁</button></span>
+          <span class="rate-pill" id="cc-rate-pill">1 cc = ₦221</span>
+        </div>
+        <div class="balance-main" id="balance-display">₦208 <span class="approx">≈ 0.94 cc</span></div>
+      </section>
+
+      <section class="promo-banner">
+        <div>
+          <div class="promo-tag">CoinHub</div>
+          <div class="promo-title">Become a Partner</div>
+          <div class="promo-sub">Invite friends. Click any coin below to trade.</div>
+        </div>
+        <button class="promo-cta" id="promo-trade-btn">Trade Now →</button>
+      </section>
+
+      <main id="screen-content" class="screen-content"></main>
+
+      <div class="reward-float" id="reward-float">
+        <div class="reward-star">★</div>
+        <div>
+          <div class="reward-label">Reward</div>
+          <div class="reward-amt">₦1105</div>
+          <div class="reward-cc">≈ 5 cc</div>
+        </div>
+      </div>
+
+      <nav class="bottom-nav" aria-label="Bottom Navigation">
+        <button class="tab-btn active" data-tab="home"><span>🏠</span>Home</button>
+        <button class="tab-btn" data-tab="chat"><span>💬</span>Chat</button>
+        <button class="tab-btn sell-tab" data-tab="sell"><span class="sell-circle">🏷</span>Sell</button>
+        <button class="tab-btn" data-tab="history"><span>🧾</span>History</button>
+        <button class="tab-btn" data-tab="user"><span>👤</span>User</button>
+      </nav>
     </div>
+  </div>
+
+  <!-- TRADE & CHECKOUT SHEET -->
+  <div id="sheet-modal" class="sheet-modal hidden">
+    <div class="sheet-card" id="sheet-body"></div>
   </div>
 
   <script src="app.js"></script>
 </body>
 </html>
 :root {
-  --bg: #0b0e11;
-  --panel: #141920;
-  --panel-2: #1b222c;
-  --border: #262f3d;
-  --text: #f3f5f8;
-  --muted: #8b96a8;
-  --accent: #f7931a;
-  --accent-hover: #ffaa3d;
-  --green: #0ecb81;
-  --red: #f6465d;
-  --radius: 14px;
-  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mint: #8fe3c5;
+  --mint-dark: #58c7a3;
+  --slate: #22303c;
+  --bg: #f4f7f6;
+  --card: #ffffff;
+  --text: #14191f;
+  --muted: #6c7785;
+  --border: #eaedf0;
+  --orange: #f47b20;
+  --green: #16a34a;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: #dfe7e4;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: var(--text);
-  font-family: var(--font);
-  line-height: 1.5;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.phone-frame {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  background: var(--bg);
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.14);
 }
 
 .hidden { display: none !important; }
-.muted { color: var(--muted); }
-.small { font-size: 13px; margin: 0; }
-.tiny { font-size: 11px; }
-.center { text-align: center; }
-.green { color: var(--green); }
-.red { color: var(--red); }
+.muted { color: var(--muted); font-size: 13px; }
+.full { width: 100%; }
 
-/* AUTH SCREEN */
-.auth-wrapper {
+/* AUTH */
+.auth-overlay {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  justify-content: center;
   padding: 20px;
-  background: radial-gradient(circle at top right, rgba(247, 147, 26, 0.14), transparent 45%), var(--bg);
+  background: linear-gradient(180deg, var(--mint) 0%, var(--bg) 55%);
 }
 
 .auth-card {
   width: 100%;
-  max-width: 420px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 28px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-}
-
-.brand-hero {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 22px;
-}
-
-.brand-title {
-  margin: 0;
-  font-size: 26px;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-}
-
-.auth-tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  background: var(--bg);
-  padding: 4px;
-  border-radius: 10px;
-  margin-bottom: 18px;
-}
-
-.auth-tab {
-  background: transparent;
-  color: var(--muted);
-  border: none;
-  padding: 10px;
-  border-radius: 8px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.auth-tab.active {
-  background: var(--panel-2);
-  color: var(--text);
-}
-
-/* APP SHELL */
-.app-shell {
-  display: grid;
-  grid-template-columns: 250px 1fr;
-  min-height: 100vh;
-}
-
-.sidebar {
-  background: var(--panel);
-  border-right: 1px solid var(--border);
-  padding: 18px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.brand-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 4px 6px;
-}
-
-.brand-name {
-  font-size: 20px;
-  font-weight: 900;
-  letter-spacing: 0.05em;
-}
-
-.nav-list {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  flex: 1;
-}
-
-.nav-item {
-  text-align: left;
-  background: transparent;
-  color: var(--muted);
-  border: none;
-  padding: 11px 12px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.15s;
-}
-
-.nav-item:hover {
-  background: var(--panel-2);
-  color: var(--text);
-}
-
-.nav-item.active {
-  background: rgba(247, 147, 26, 0.14);
-  color: var(--accent);
-}
-
-.sidebar-footer {
-  border-top: 1px solid var(--border);
-  padding-top: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.user-pill {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #111;
-  font-weight: 900;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.user-meta {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.user-meta strong, .user-meta span {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* MAIN AREA */
-.main-area {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.topbar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 24px;
-  border-bottom: 1px solid var(--border);
-  background: rgba(20, 25, 32, 0.85);
-}
-
-.topbar-title {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.topbar-title h2 {
-  margin: 0;
-  font-size: 20px;
-}
-
-.live-dot {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--green);
-  background: rgba(14, 203, 129, 0.12);
-  padding: 4px 8px;
-  border-radius: 99px;
-}
-
-.topbar-stats {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.stat-chip {
-  background: var(--panel-2);
-  border: 1px solid var(--border);
-  padding: 6px 12px;
-  border-radius: 10px;
-  display: flex;
-  flex-direction: column;
-}
-
-.view-root {
+  background: var(--card);
+  border-radius: 20px;
   padding: 24px;
-  max-width: 1120px;
-  width: 100%;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
 }
 
-/* CARDS & GRIDS */
-.card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px;
-  margin-bottom: 18px;
-}
-
-.card h3 {
-  margin: 0 0 14px;
-  font-size: 16px;
-}
-
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 14px;
-  margin-bottom: 18px;
-}
-
-.kpi-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px;
-}
-
-.kpi-value {
-  font-size: 22px;
-  font-weight: 800;
-  margin-top: 6px;
-}
-
-.coin-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 14px;
-}
-
-.coin-card {
-  background: var(--panel-2);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 14px;
-  cursor: pointer;
-  transition: 0.15s;
-}
-
-.coin-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-
-.coin-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-
-.coin-badge {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
+.auth-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--slate);
+  color: var(--mint);
+  font-weight: 900;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 900;
-  font-size: 13px;
-  color: #fff;
-  flex-shrink: 0;
-}
-
-/* FORMS & BUTTONS */
-label {
-  display: block;
-  font-size: 12px;
-  color: var(--muted);
   margin-bottom: 12px;
 }
 
-input, select {
+.auth-card h2 { margin: 0 0 6px; }
+.auth-card label { display: block; font-size: 12px; color: var(--muted); margin: 12px 0; }
+.auth-card input, .sheet-card input, .sheet-card select {
   width: 100%;
-  margin-top: 6px;
+  margin-top: 5px;
   padding: 11px 12px;
-  background: var(--bg);
-  color: var(--text);
   border: 1px solid var(--border);
   border-radius: 10px;
   font-size: 14px;
 }
 
-input:focus, select:focus {
-  outline: none;
-  border-color: var(--accent);
-}
-
-.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 14px;
-}
-
-.row {
+/* HEADER & BALANCE */
+.mint-header {
+  background: linear-gradient(180deg, #9be8cc 0%, #c8f3e3 100%);
+  padding: 16px 16px 56px;
   display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
+  gap: 10px;
 }
 
-.btn {
-  background: var(--panel-2);
+.user-row { display: flex; align-items: center; gap: 10px; }
+.avatar-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #e5ece9;
+  color: var(--slate);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.greeting { font-weight: 800; font-size: 15px; }
+.sub-greeting { font-size: 12px; color: #365249; }
+
+.header-actions { display: flex; align-items: center; gap: 8px; }
+
+.icon-pill, .country-pill {
+  background: rgba(255, 255, 255, 0.85);
+  border: none;
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  position: relative;
+  cursor: pointer;
+}
+
+.badge-count {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 999px;
+}
+
+.balance-card {
+  margin: -38px 14px 12px;
+  background: var(--slate);
+  color: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 10px 24px rgba(34, 48, 60, 0.22);
+}
+
+.balance-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.eye-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.rate-pill {
+  background: rgba(255, 255, 255, 0.14);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.balance-main {
+  margin-top: 10px;
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.approx { font-size: 15px; font-weight: 600; color: #cbd5e1; }
+
+/* PROMO */
+.promo-banner {
+  margin: 0 14px 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #0f5132 0%, #198754 100%);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.promo-tag { font-size: 11px; opacity: 0.85; font-weight: 700; }
+.promo-title { font-size: 17px; font-weight: 900; }
+.promo-sub { font-size: 12px; opacity: 0.9; }
+
+.promo-cta {
+  background: #facc15;
+  color: #14191f;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 13px;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* LIST & CARDS */
+.screen-content { padding: 0 14px 110px; }
+
+.list-card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 8px 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.list-head {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 0 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.coin-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.coin-row:last-child { border-bottom: none; }
+.coin-row:active { opacity: 0.7; }
+
+.coin-left { display: flex; align-items: center; gap: 12px; }
+.coin-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 900;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.coin-name { font-weight: 800; font-size: 14px; }
+.coin-rate { font-weight: 800; font-size: 13px; text-align: right; }
+.coin-sub { font-size: 11px; color: var(--muted); text-align: right; }
+
+/* FLOATING REWARD */
+.reward-float {
+  position: fixed;
+  left: max(14px, calc(50% - 206px));
+  bottom: 84px;
+  background: #e9fbf2;
+  border: 1.5px solid #86efac;
+  border-radius: 14px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  z-index: 20;
+}
+
+.reward-star {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #facc15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+}
+
+.reward-label { font-size: 10px; font-weight: 700; color: var(--green); }
+.reward-amt { font-size: 14px; font-weight: 900; color: var(--green); line-height: 1.1; }
+.reward-cc { font-size: 10px; color: var(--muted); }
+
+/* BOTTOM NAV */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 6px 4px 10px;
+  z-index: 30;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+}
+
+.tab-btn.active { color: var(--slate); }
+.sell-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-top: -18px;
+  box-shadow: 0 6px 14px rgba(244, 123, 32, 0.35);
+}
+
+.sell-tab.active { color: var(--orange); }
+
+/* MODAL SHEET */
+.sheet-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 50;
+}
+
+.sheet-card {
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  border-radius: 22px 22px 0 0;
+  padding: 20px;
+}
+
+.btn-orange {
+  background: var(--orange);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.btn-outline {
+  background: #fff;
   color: var(--text);
   border: 1px solid var(--border);
-  padding: 10px 16px;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.btn:hover { border-color: var(--muted); }
-.btn.primary { background: var(--accent); color: #111; border-color: var(--accent); }
-.btn.primary:hover { background: var(--accent-hover); }
-.btn.danger { color: var(--red); border-color: rgba(246, 70, 93, 0.5); background: rgba(246, 70, 93, 0.08); }
-.btn.active-tab { border-color: var(--accent); color: var(--accent); background: rgba(247, 147, 26, 0.12); }
-.btn.full { width: 100%; }
-
-/* TABLES */
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-th, td {
-  text-align: left;
-  padding: 12px 10px;
-  border-bottom: 1px solid var(--border);
-  font-size: 14px;
-}
-
-th {
-  color: var(--muted);
-  font-size: 12px;
-  text-transform: uppercase;
-}
-
-tr.clickable:hover {
-  background: var(--panel-2);
-  cursor: pointer;
-}
-
-.toast {
-  margin: 14px 24px 0;
-  padding: 12px 16px;
-  border-radius: 10px;
-  background: rgba(14, 203, 129, 0.14);
-  border: 1px solid var(--green);
-  color: var(--green);
-  font-weight: 600;
-}
-
-.receipt-box {
-  border: 1px dashed var(--green);
-  background: rgba(14, 203, 129, 0.06);
   border-radius: 12px;
-  padding: 16px;
-  margin-top: 14px;
+  padding: 11px 14px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-@media (max-width: 800px) {
-  .app-shell { grid-template-columns: 1fr; }
-  .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
-  .nav-list { flex-direction: row; flex-wrap: wrap; }
-  .view-root { padding: 14px; }
+.btn-danger {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-weight: 800;
+  cursor: pointer;
 }
-const STORAGE_KEY = "bitvault_app_v2";
 
-const COINS = [
-  { symbol: "BTC", name: "Bitcoin", price: 88420.50, change: 2.84, color: "#F7931A" },
-  { symbol: "ETH", name: "Ethereum", price: 3290.15, change: 1.92, color: "#627EEA" },
-  { symbol: "SOL", name: "Solana", price: 194.80, change: 5.41, color: "#9945FF" },
-  { symbol: "BNB", name: "BNB", price: 642.30, change: 0.74, color: "#F3BA2F" },
-  { symbol: "XRP", name: "XRP", price: 2.18, change: -1.15, color: "#23292F" },
-  { symbol: "USDT", name: "Tether", price: 1.00, change: 0.01, color: "#26A17B" },
-  { symbol: "ADA", name: "Cardano", price: 0.94, change: 3.12, color: "#0033AD" },
-  { symbol: "DOGE", name: "Dogecoin", price: 0.34, change: -2.04, color: "#C2A633" }
+.row-gap { display: flex; gap: 10px; margin-top: 12px; }
+.info-box {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+const STORAGE_KEY = "vertopay_ui_v1";
+const CC_RATE = 221; // 1 cc = ₦221
+
+const ASSETS = [
+  { id: "BTC", name: "Bitcoin (BTC)", rateText: "1$ = 6.06 cc ≈ ₦1,339.26", ngnPerUnit: 133926000, color: "#f7931a", badge: "₿" },
+  { id: "ETH", name: "Ethereum (ETH)", rateText: "1$ = 4.55 cc ≈ ₦1,005.55", ngnPerUnit: 5120000, color: "#627eea", badge: "Ξ" },
+  { id: "USDT", name: "Tether (USDT)", rateText: "1$ = 5.51 cc ≈ ₦1,217.71", ngnPerUnit: 1660, color: "#26a17b", badge: "₮" },
+  { id: "SOL", name: "Solana (SOL)", rateText: "1$ = 4.41 cc ≈ ₦974.61", ngnPerUnit: 305000, color: "#14f195", badge: "S" },
+  { id: "BNB", name: "BNB Chain", rateText: "1$ = 3.1 cc ≈ ₦685.1", ngnPerUnit: 985000, color: "#eab308", badge: "B" },
+  { id: "XRP", name: "Ripple (XRP)", rateText: "1$ = 4.1 cc ≈ ₦906.1", ngnPerUnit: 3450, color: "#0284c7", badge: "X" }
 ];
 
 const defaultState = {
-  user: null, // { name, email, loginTime }
-  usdBalance: 25000.00,
-  holdings: { BTC: 0.18, ETH: 1.4, SOL: 12, BNB: 0, XRP: 0, USDT: 1000, ADA: 0, DOGE: 0 },
-  currentView: "dashboard",
-  selectedCoin: "BTC",
-  tradeSide: "buy",
-  tradeAmountUsd: 500,
-  checkoutOrder: null,
-  lastReceipt: null,
-  addresses: [
-    { coin: "BTC", label: "Cold Vault", address: "bc1qdemo9x7vault000000000000000000000" }
-  ],
-  activity: []
+  user: null,
+  balanceNgn: 208,
+  hiddenBalance: false,
+  tab: "home",
+  history: [
+    { title: "Welcome Bonus", detail: "+₦208 credit", time: "Today" }
+  ]
 };
 
 let state = loadState();
-let authMode = "signin";
-let timerId = null;
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? { ...defaultState, ...JSON.parse(raw) } : structuredClone(defaultState);
+    return { ...defaultState, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") };
   } catch {
     return structuredClone(defaultState);
   }
@@ -589,501 +511,455 @@ function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
-function getCoin(symbol) {
-  return COINS.find((c) => c.symbol === symbol) || COINS[0];
+function fmtNgn(n) {
+  return "₦" + Number(n).toLocaleString("en-NG", { maximumFractionDigits: 2 });
 }
 
-function fmtUSD(n) {
-  return "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-
-function portfolioValue() {
-  return COINS.reduce((sum, c) => sum + (state.holdings[c.symbol] || 0) * c.price, 0);
-}
-
-function logEvent(type, detail) {
-  state.activity.unshift({ time: new Date().toLocaleString(), type, detail });
-  saveState();
-}
-
-function showToast(msg) {
-  const t = document.getElementById("toast");
-  t.textContent = msg;
-  t.classList.remove("hidden");
-  setTimeout(() => t.classList.add("hidden"), 4000);
-}
-
-function coinBadge(coin) {
-  return `<div class="coin-badge" style="background:${coin.color}">${coin.symbol.slice(0, 3)}</div>`;
-}
-
-function sparklineSVG(positive) {
-  const stroke = positive ? "#0ecb81" : "#f6465d";
-  const points = positive
-    ? "0,28 18,22 36,24 54,15 72,18 90,9 110,6"
-    : "0,8 18,12 36,10 54,19 72,16 90,24 110,27";
-  return `<svg width="110" height="32" viewBox="0 0 110 32" fill="none"><polyline fill="none" stroke="${stroke}" stroke-width="2.5" points="${points}"/></svg>`;
-}
-
-function openCoinTrade(symbol) {
-  state.selectedCoin = symbol;
-  state.currentView = "trade";
-  saveState();
-  renderApp();
-}
-
-function renderDashboard() {
-  const totalPortfolio = portfolioValue();
-  const cards = COINS.slice(0, 4).map((c) => `
-    <div class="coin-card" data-open-coin="${c.symbol}">
-      <div class="coin-head">
-        ${coinBadge(c)}
-        <div>
-          <strong>${c.name}</strong>
-          <div class="muted tiny">${c.symbol}</div>
-        </div>
-      </div>
-      <div style="font-size:18px;font-weight:800;">${fmtUSD(c.price)}</div>
-      <div class="row" style="justify-content:space-between;margin-top:6px;">
-        <span class="${c.change >= 0 ? "green" : "red"} tiny"><strong>${c.change >= 0 ? "+" : ""}${c.change}%</strong></span>
-        ${sparklineSVG(c.change >= 0)}
-      </div>
-    </div>
-  `).join("");
-
-  return `
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="muted tiny">TOTAL ACCOUNT VALUE</div>
-        <div class="kpi-value">${fmtUSD(state.usdBalance + totalPortfolio)}</div>
-      </div>
-      <div class="kpi-card">
-        <div class="muted tiny">CASH (USD)</div>
-        <div class="kpi-value">${fmtUSD(state.usdBalance)}</div>
-      </div>
-      <div class="kpi-card">
-        <div class="muted tiny">CRYPTO HOLDINGS</div>
-        <div class="kpi-value">${fmtUSD(totalPortfolio)}</div>
-      </div>
-      <div class="kpi-card">
-        <div class="muted tiny">ACTIVE ASSETS</div>
-        <div class="kpi-value">${Object.values(state.holdings).filter((v) => v > 0).length} Coins</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="row" style="justify-content:space-between;margin-bottom:12px;">
-        <h3 style="margin:0;">Trending Coins (Click any coin to trade)</h3>
-        <button class="btn" id="view-all-coins">View All Coins →</button>
-      </div>
-      <div class="coin-grid">${cards}</div>
-    </div>
-  `;
-}
-
-function renderMarkets() {
-  const rows = COINS.map((c) => `
-    <tr class="clickable" data-open-coin="${c.symbol}">
-      <td>
-        <div class="row" style="gap:10px;">
-          ${coinBadge(c)}
-          <div><strong>${c.name}</strong><div class="muted tiny">${c.symbol}</div></div>
-        </div>
-      </td>
-      <td><strong>${fmtUSD(c.price)}</strong></td>
-      <td class="${c.change >= 0 ? "green" : "red"}"><strong>${c.change >= 0 ? "+" : ""}${c.change}%</strong></td>
-      <td>${sparklineSVG(c.change >= 0)}</td>
-      <td>${(state.holdings[c.symbol] || 0).toFixed(4)} ${c.symbol}</td>
-      <td><button class="btn primary" data-open-coin="${c.symbol}">Trade</button></td>
-    </tr>
-  `).join("");
-
-  return `
-    <div class="card">
-      <h3>All Coins — Click any row to buy or sell</h3>
-      <table>
-        <thead><tr><th>Asset</th><th>Price</th><th>24h</th><th>Trend</th><th>Your Balance</th><th>Action</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-    </div>
-  `;
-}
-
-function renderTrade() {
-  const coin = getCoin(state.selectedCoin);
-  const feeRate = 0.002;
-  const usd = Number(state.tradeAmountUsd) || 0;
-  const fee = usd * feeRate;
-  const qty = coin.price > 0 ? usd / coin.price : 0;
-  const total = state.tradeSide === "buy" ? usd + fee : usd - fee;
-
-  return `
-    <div class="card">
-      <div class="row" style="justify-content:space-between;margin-bottom:16px;">
-        <div class="row">
-          ${coinBadge(coin)}
-          <div>
-            <h3 style="margin:0;">${coin.name} (${coin.symbol})</h3>
-            <span class="${coin.change >= 0 ? "green" : "red"} small"><strong>${fmtUSD(coin.price)}</strong> (${coin.change >= 0 ? "+" : ""}${coin.change}%)</span>
-          </div>
-        </div>
-        <select id="coin-picker" style="width:auto;margin:0;">
-          ${COINS.map((c) => `<option value="${c.symbol}" ${c.symbol === coin.symbol ? "selected" : ""}>${c.name} (${c.symbol})</option>`).join("")}
-        </select>
-      </div>
-
-      <div class="row" style="margin-bottom:14px;">
-        <button class="btn ${state.tradeSide === "buy" ? "active-tab" : ""}" id="btn-buy-side">Buy ${coin.symbol}</button>
-        <button class="btn ${state.tradeSide === "sell" ? "active-tab" : ""}" id="btn-sell-side">Sell ${coin.symbol}</button>
-      </div>
-
-      <div class="grid-2">
-        <label>Amount in USD
-          <input type="number" id="trade-usd-input" min="10" step="10" value="${state.tradeAmountUsd}" />
-        </label>
-        <label>You Receive (Approx.)
-          <input type="text" value="${qty.toFixed(6)} ${coin.symbol}" disabled />
-        </label>
-      </div>
-
-      <table>
-        <tr><th>Order Fee (0.20%)</th><td>${fmtUSD(fee)}</td></tr>
-        <tr><th>Available USD</th><td>${fmtUSD(state.usdBalance)}</td></tr>
-        <tr><th>Available ${coin.symbol}</th><td>${(state.holdings[coin.symbol] || 0).toFixed(6)} ${coin.symbol}</td></tr>
-        <tr><th>${state.tradeSide === "buy" ? "Total Cost" : "Net Payout"}</th><td><strong>${fmtUSD(total)}</strong></td></tr>
-      </table>
-
-      <div class="row" style="margin-top:16px;">
-        <button class="btn primary" id="go-checkout-btn">Proceed to Checkout →</button>
-      </div>
-    </div>
-  `;
-}
-
-function renderCheckout() {
-  const order = state.checkoutOrder;
-  const receipt = state.lastReceipt ? `
-    <div class="receipt-box">
-      <h3>Receipt Confirmed</h3>
-      <table>
-        <tr><th>Receipt ID</th><td>${state.lastReceipt.id}</td></tr>
-        <tr><th>Order</th><td>${state.lastReceipt.side.toUpperCase()} ${state.lastReceipt.qty.toFixed(6)} ${state.lastReceipt.symbol}</td></tr>
-        <tr><th>Payment Method</th><td>${state.lastReceipt.method}</td></tr>
-        <tr><th>Total</th><td><strong>${fmtUSD(state.lastReceipt.total)}</strong></td></tr>
-      </table>
-    </div>
-  ` : "";
-
-  if (!order) {
-    return `
-      <div class="card">
-        <h3>Checkout</h3>
-        <p class="muted">No active order in checkout. Pick a coin and start an order first.</p>
-        <button class="btn primary" id="back-to-markets">Browse Coins</button>
-        ${receipt}
-      </div>
-    `;
-  }
-
-  return `
-    <div class="card">
-      <h3>Complete Checkout — Rate locked for <span id="lock-timer">${order.secondsLeft}s</span></h3>
-      <table>
-        <tr><th>Asset</th><td>${order.side.toUpperCase()} ${order.qty.toFixed(6)} ${order.symbol}</td></tr>
-        <tr><th>Locked Price</th><td>${fmtUSD(order.price)}</td></tr>
-        <tr><th>Fee</th><td>${fmtUSD(order.fee)}</td></tr>
-        <tr><th>Final Total</th><td><strong>${fmtUSD(order.total)}</strong></td></tr>
-      </table>
-
-      <label style="margin-top:14px;">Payment Method
-        <select id="pay-method">
-          <option value="Account Balance (USD)">Account Balance (USD)</option>
-          <option value="Bank Transfer">Bank Transfer</option>
-          <option value="Debit Card">Debit Card</option>
-          <option value="P2P Escrow">P2P Escrow</option>
-        </select>
-      </label>
-
-      <div class="row">
-        <button class="btn primary" id="confirm-pay-btn">Confirm &amp; Pay</button>
-        <button class="btn danger" id="cancel-pay-btn">Cancel</button>
-      </div>
-      ${receipt}
-    </div>
-  `;
-}
-
-function renderConvert() {
-  return `
-    <div class="card">
-      <h3>Quick Coin Converter</h3>
-      <div class="grid-2">
-        <label>Select Coin
-          <select id="conv-coin">${COINS.map((c) => `<option value="${c.symbol}">${c.name} (${c.symbol})</option>`).join("")}</select>
-        </label>
-        <label>USD Amount
-          <input type="number" id="conv-usd" value="1000" min="0" />
-        </label>
-      </div>
-      <div id="conv-result" style="font-size:18px;font-weight:800;margin-top:8px;"></div>
-    </div>
-  `;
-}
-
-function renderWallet() {
-  const rows = COINS.map((c) => {
-    const qty = state.holdings[c.symbol] || 0;
-    return `
-      <tr class="clickable" data-open-coin="${c.symbol}">
-        <td><div class="row">${coinBadge(c)}<strong>${c.name}</strong></div></td>
-        <td>${qty.toFixed(6)} ${c.symbol}</td>
-        <td>${fmtUSD(qty * c.price)}</td>
-      </tr>
-    `;
-  }).join("");
-
-  return `
-    <div class="card">
-      <h3>Your Portfolio</h3>
-      <table>
-        <thead><tr><th>Coin</th><th>Balance</th><th>Value (USD)</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-    </div>
-    <div class="card">
-      <h3>Saved Withdrawal Addresses</h3>
-      <form id="addr-form" class="grid-2">
-        <label>Label<input type="text" id="addr-label" placeholder="My Hardware Wallet" required /></label>
-        <label>Address<input type="text" id="addr-val" placeholder="bc1q..." required /></label>
-        <button type="submit" class="btn primary" style="align-self:end;margin-bottom:12px;">Add Address</button>
-      </form>
-      <table>
-        <thead><tr><th>Label</th><th>Address</th></tr></thead>
-        <tbody>${state.addresses.map((a) => `<tr><td>${a.label}</td><td>${a.address}</td></tr>`).join("")}</tbody>
-      </table>
-    </div>
-  `;
-}
-
-function renderActivity() {
-  return `
-    <div class="card">
-      <h3>Activity Log</h3>
-      <table>
-        <thead><tr><th>Time</th><th>Type</th><th>Details</th></tr></thead>
-        <tbody>${state.activity.map((a) => `<tr><td>${a.time}</td><td><strong>${a.type}</strong></td><td>${a.detail}</td></tr>`).join("") || `<tr><td colspan="3" class="muted">No activity yet.</td></tr>`}</tbody>
-      </table>
-    </div>
-  `;
-}
-
-function renderSecurity() {
-  return `
-    <div class="card">
-      <h3>Account &amp; Security</h3>
-      <table>
-        <tr><th>Name</th><td>${state.user.name}</td></tr>
-        <tr><th>Email</th><td>${state.user.email}</td></tr>
-        <tr><th>Signed In At</th><td>${state.user.loginTime}</td></tr>
-      </table>
-      <div class="row" style="margin-top:16px;">
-        <button class="btn danger" id="sec-signout">Sign Out of BITVAULT</button>
-      </div>
-    </div>
-  `;
-}
-
-function renderApp() {
-  clearInterval(timerId);
-  const authScreen = document.getElementById("auth-screen");
-  const appShell = document.getElementById("app-shell");
+function renderChrome() {
+  const overlay = document.getElementById("auth-overlay");
+  const main = document.getElementById("app-main");
 
   if (!state.user) {
-    authScreen.classList.remove("hidden");
-    appShell.classList.add("hidden");
+    overlay.classList.remove("hidden");
+    main.classList.add("hidden");
     return;
   }
 
-  authScreen.classList.add("hidden");
-  appShell.classList.remove("hidden");
+  overlay.classList.add("hidden");
+  main.classList.remove("hidden");
 
-  document.getElementById("user-display-name").textContent = state.user.name;
-  document.getElementById("user-display-email").textContent = state.user.email;
-  document.getElementById("user-avatar").textContent = state.user.name.charAt(0).toUpperCase();
-  document.getElementById("top-usd").textContent = fmtUSD(state.usdBalance);
-  document.getElementById("top-portfolio").textContent = fmtUSD(portfolioValue());
+  const initials = state.user.name.split(" ").map((p) => p[0]).join("").slice(0, 2).toUpperCase() || "U";
+  document.getElementById("header-avatar").textContent = initials;
+  document.getElementById("header-greeting").textContent = `Hi, ${state.user.name}`;
 
-  const titles = {
-    dashboard: "Dashboard",
-    markets: "All Coins",
-    trade: `Trade ${state.selectedCoin}`,
-    checkout: "Checkout",
-    convert: "Quick Convert",
-    wallet: "Portfolio & Addresses",
-    activity: "Activity Log",
-    security: "Security"
+  const ccVal = (state.balanceNgn / CC_RATE).toFixed(2);
+  document.getElementById("balance-display").innerHTML = state.hiddenBalance
+    ? `₦•••• <span class="approx">≈ ••• cc</span>`
+    : `${fmtNgn(state.balanceNgn)} <span class="approx">≈ ${ccVal} cc</span>`;
+
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.tab === state.tab);
+  });
+
+  renderTab();
+}
+
+function renderTab() {
+  const el = document.getElementById("screen-content");
+
+  if (state.tab === "home" || state.tab === "sell") {
+    const rows = ASSETS.map((a) => `
+      <div class="coin-row" data-coin="${a.id}">
+        <div class="coin-left">
+          <div class="coin-icon" style="background:${a.color}">${a.badge}</div>
+          <div class="coin-name">${a.name}</div>
+        </div>
+        <div>
+          <div class="coin-rate">${a.rateText}</div>
+          <div class="coin-sub">Tap to Buy / Sell</div>
+        </div>
+      </div>
+    `).join("");
+
+    el.innerHTML = `
+      <div class="list-card">
+        <div class="list-head"><span>Card &amp; Coin list</span><span>Reference rate</span></div>
+        ${rows}
+      </div>
+    `;
+
+    el.querySelectorAll(".coin-row").forEach((row) => {
+      row.onclick = () => openTradeSheet(row.dataset.coin, state.tab === "sell" ? "sell" : "buy");
+    });
+  } else if (state.tab === "chat") {
+    el.innerHTML = `
+      <div class="list-card">
+        <h3>Support &amp; Escrow Chat</h3>
+        <p class="muted">Need help confirming a Bitcoin or NGN checkout? Start a ticket below.</p>
+        <button class="btn-orange full" id="demo-msg-btn">Send Quick Support Ping</button>
+      </div>
+    `;
+    document.getElementById("demo-msg-btn").onclick = () => {
+      state.history.unshift({ title: "Support Ticket", detail: "Pinged agent queue", time: "Just now" });
+      saveState();
+      alert("Support ping logged in History.");
+    };
+  } else if (state.tab === "history") {
+    el.innerHTML = `
+      <div class="list-card">
+        <h3>Transaction History</h3>
+        ${state.history.map((h) => `
+          <div class="coin-row">
+            <div><div class="coin-name">${h.title}</div><div class="muted">${h.time}</div></div>
+            <div class="coin-rate">${h.detail}</div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  } else if (state.tab === "user") {
+    el.innerHTML = `
+      <div class="list-card">
+        <h3>Account</h3>
+        <p><strong>${state.user.name}</strong><br><span class="muted">${state.user.email}</span></p>
+        <div class="row-gap">
+          <button class="btn-outline full" id="claim-reward-btn">Claim ₦1,105 Reward</button>
+          <button class="btn-danger full" id="signout-btn">Sign Out</button>
+        </div>
+      </div>
+    `;
+    document.getElementById("claim-reward-btn").onclick = () => {
+      state.balanceNgn += 1105;
+      state.history.unshift({ title: "Reward Claimed", detail: "+₦1,105", time: "Just now" });
+      saveState();
+      renderChrome();
+    };
+    document.getElementById("signout-btn").onclick = () => {
+      state.user = null;
+      saveState();
+      renderChrome();
+    };
+  }
+}
+
+function openTradeSheet(coinId, mode = "buy") {
+  const asset = ASSETS.find((a) => a.id === coinId) || ASSETS[0];
+  const modal = document.getElementById("sheet-modal");
+  const body = document.getElementById("sheet-body");
+
+  body.innerHTML = `
+    <h3 style="margin:0 0 4px;">${asset.name}</h3>
+    <div class="muted">${asset.rateText}</div>
+    <label style="display:block;margin-top:12px;font-size:12px;color:#6c7785;">Action
+      <select id="sheet-mode">
+        <option value="buy" ${mode === "buy" ? "selected" : ""}>Buy Coin</option>
+        <option value="sell" ${mode === "sell" ? "selected" : ""}>Sell Coin</option>
+      </select>
+    </label>
+    <label style="display:block;margin-top:10px;font-size:12px;color:#6c7785;">Amount (NGN ₦)
+      <input type="number" id="sheet-ngn" value="5000" min="100" step="100" />
+    </label>
+    <label style="display:block;margin-top:10px;font-size:12px;color:#6c7785;">Checkout Method
+      <select id="sheet-method">
+        <option value="Bank Transfer">Bank Transfer</option>
+        <option value="Wallet Balance">Wallet Balance</option>
+        <option value="P2P Escrow">P2P Escrow</option>
+      </select>
+    </label>
+    <div class="info-box" id="sheet-summary"></div>
+    <div class="row-gap">
+      <button class="btn-outline full" id="sheet-close">Close</button>
+      <button class="btn-orange full" id="sheet-confirm">Checkout</button>
+    </div>
+  `;
+
+  const updateSummary = () => {
+    const ngn = Number(document.getElementById("sheet-ngn").value) || 0;
+    const m = document.getElementById("sheet-mode").value;
+    const cc = (ngn / CC_RATE).toFixed(2);
+    document.getElementById("sheet-summary").textContent =
+      `${m.toUpperCase()} ${fmtNgn(ngn)} (≈ ${cc} cc) • Instant receipt`;
   };
-  document.getElementById("page-title").textContent = titles[state.currentView] || "Dashboard";
 
-  document.querySelectorAll(".nav-item").forEach((b) => {
-    b.classList.toggle("active", b.dataset.view === state.currentView);
-  });
+  document.getElementById("sheet-ngn").oninput = updateSummary;
+  document.getElementById("sheet-mode").onchange = updateSummary;
+  updateSummary();
 
-  const renderers = {
-    dashboard: renderDashboard,
-    markets: renderMarkets,
-    trade: renderTrade,
-    checkout: renderCheckout,
-    convert: renderConvert,
-    wallet: renderWallet,
-    activity: renderActivity,
-    security: renderSecurity
+  document.getElementById("sheet-close").onclick = () => modal.classList.add("hidden");
+  document.getElementById("sheet-confirm").onclick = () => {
+    const ngn = Number(document.getElementById("sheet-ngn").value) || 0;
+    const m = document.getElementById("sheet-mode").value;
+    const method = document.getElementById("sheet-method").value;
+    if (ngn <= 0) return;
+
+    state.balanceNgn = m === "sell" ? state.balanceNgn + ngn : Math.max(0, state.balanceNgn - ngn);
+    state.history.unshift({
+      title: `${m.toUpperCase()} ${asset.id}`,
+      detail: `${m === "sell" ? "+" : "-"}${fmtNgn(ngn)} (${method})`,
+      time: "Just now"
+    });
+    saveState();
+    modal.classList.add("hidden");
+    renderChrome();
+    alert(`Checkout complete for ${asset.name} via ${method}.`);
   };
 
-  document.getElementById("view-root").innerHTML = (renderers[state.currentView] || renderDashboard)();
-  bindDynamicEvents();
+  modal.classList.remove("hidden");
 }
 
-function bindDynamicEvents() {
-  document.querySelectorAll("[data-open-coin]").forEach((el) => {
-    el.addEventListener("click", () => openCoinTrade(el.dataset.openCoin));
-  });
-
-  const viewAll = document.getElementById("view-all-coins");
-  if (viewAll) viewAll.onclick = () => { state.currentView = "markets"; saveState(); renderApp(); };
-
-  const backMarkets = document.getElementById("back-to-markets");
-  if (backMarkets) backMarkets.onclick = () => { state.currentView = "markets"; saveState(); renderApp(); };
-
-  if (state.currentView === "trade") {
-    document.getElementById("coin-picker").onchange = (e) => { state.selectedCoin = e.target.value; saveState(); renderApp(); };
-    document.getElementById("btn-buy-side").onclick = () => { state.tradeSide = "buy"; saveState(); renderApp(); };
-    document.getElementById("btn-sell-side").onclick = () => { state.tradeSide = "sell"; saveState(); renderApp(); };
-    document.getElementById("trade-usd-input").oninput = (e) => { state.tradeAmountUsd = Number(e.target.value) || 0; saveState(); };
-
-    document.getElementById("go-checkout-btn").onclick = () => {
-      const coin = getCoin(state.selectedCoin);
-      const usd = Number(state.tradeAmountUsd) || 0;
-      const fee = usd * 0.002;
-      const qty = usd / coin.price;
-      const total = state.tradeSide === "buy" ? usd + fee : usd - fee;
-
-      state.checkoutOrder = { symbol: coin.symbol, side: state.tradeSide, price: coin.price, qty, fee, total, secondsLeft: 60 };
-      state.currentView = "checkout";
-      logEvent("ORDER", `Queued ${state.tradeSide.toUpperCase()} ${qty.toFixed(6)} ${coin.symbol}`);
-      renderApp();
-    };
-  }
-
-  if (state.currentView === "checkout" && state.checkoutOrder) {
-    timerId = setInterval(() => {
-      if (!state.checkoutOrder) return;
-      state.checkoutOrder.secondsLeft -= 1;
-      const el = document.getElementById("lock-timer");
-      if (el) el.textContent = `${state.checkoutOrder.secondsLeft}s`;
-      if (state.checkoutOrder.secondsLeft <= 0) {
-        state.checkoutOrder = null;
-        saveState();
-        renderApp();
-        showToast("Order expired. Please start again.");
-      }
-    }, 1000);
-
-    document.getElementById("cancel-pay-btn").onclick = () => { state.checkoutOrder = null; saveState(); renderApp(); };
-    document.getElementById("confirm-pay-btn").onclick = () => {
-      const o = state.checkoutOrder;
-      const method = document.getElementById("pay-method").value;
-      if (o.side === "buy" && method.startsWith("Account Balance") && state.usdBalance < o.total) {
-        showToast("Insufficient USD balance.");
-        return;
-      }
-      if (o.side === "sell" && (state.holdings[o.symbol] || 0) < o.qty) {
-        showToast(`Insufficient ${o.symbol} balance.`);
-        return;
-      }
-
-      if (o.side === "buy") {
-        if (method.startsWith("Account Balance")) state.usdBalance -= o.total;
-        state.holdings[o.symbol] = (state.holdings[o.symbol] || 0) + o.qty;
-      } else {
-        state.holdings[o.symbol] -= o.qty;
-        state.usdBalance += o.total;
-      }
-
-      const id = "BV-" + Math.random().toString(36).slice(2, 9).toUpperCase();
-      state.lastReceipt = { ...o, method, id };
-      state.checkoutOrder = null;
-      logEvent("CHECKOUT", `${o.side.toUpperCase()} ${o.qty.toFixed(6)} ${o.symbol} via ${method} (${id})`);
-      renderApp();
-      showToast(`Order completed! Receipt ${id}`);
-    };
-  }
-
-  if (state.currentView === "convert") {
-    const update = () => {
-      const c = getCoin(document.getElementById("conv-coin").value);
-      const usd = Number(document.getElementById("conv-usd").value) || 0;
-      document.getElementById("conv-result").textContent = `${fmtUSD(usd)} ≈ ${(usd / c.price).toFixed(6)} ${c.symbol}`;
-    };
-    document.getElementById("conv-coin").onchange = update;
-    document.getElementById("conv-usd").oninput = update;
-    update();
-  }
-
-  const addrForm = document.getElementById("addr-form");
-  if (addrForm) {
-    addrForm.onsubmit = (e) => {
-      e.preventDefault();
-      state.addresses.push({ label: document.getElementById("addr-label").value.trim(), address: document.getElementById("addr-val").value.trim() });
-      logEvent("WALLET", "Added new withdrawal address.");
-      renderApp();
-    };
-  }
-
-  const secOut = document.getElementById("sec-signout");
-  if (secOut) secOut.onclick = signOut;
-}
-
-function signOut() {
-  logEvent("AUTH", `${state.user?.email || "User"} signed out.`);
-  state.user = null;
-  state.checkoutOrder = null;
-  saveState();
-  renderApp();
-}
-
-// Auth tab toggle
-document.querySelectorAll(".auth-tab").forEach((tab) => {
-  tab.addEventListener("click", () => {
-    authMode = tab.dataset.authMode;
-    document.querySelectorAll(".auth-tab").forEach((t) => t.classList.toggle("active", t === tab));
-    document.getElementById("name-field").classList.toggle("hidden", authMode === "signin");
-    document.getElementById("auth-submit-btn").textContent = authMode === "signin" ? "Sign In to Dashboard" : "Create Account & Enter";
-  });
-});
-
-// Auth submit
 document.getElementById("auth-form").addEventListener("submit", (e) => {
   e.preventDefault();
-  const email = document.getElementById("auth-email").value.trim();
-  const nameInput = document.getElementById("auth-name").value.trim();
-  const name = authMode === "signup" && nameInput ? nameInput : email.split("@")[0];
-  state.user = { name, email, loginTime: new Date().toLocaleString() };
-  state.currentView = "dashboard";
-  logEvent("AUTH", `${email} signed in.`);
-  renderApp();
-  showToast(`Welcome back, ${name}!`);
+  state.user = {
+    name: document.getElementById("auth-name").value.trim() || "Confidence Prince",
+    email: document.getElementById("auth-email").value.trim()
+  };
+  saveState();
+  renderChrome();
 });
 
-// Sidebar nav
-document.querySelectorAll(".nav-item").forEach((btn) => {
+document.getElementById("toggle-balance").addEventListener("click", () => {
+  state.hiddenBalance = !state.hiddenBalance;
+  saveState();
+  renderChrome();
+});
+
+document.getElementById("promo-trade-btn").addEventListener("click", () => openTradeSheet("BTC", "buy"));
+document.getElementById("reward-float").addEventListener("click", () => {
+  state.balanceNgn += 1105;
+  state.history.unshift({ title: "Reward Floating Claim", detail: "+₦1,105", time: "Just now" });
+  saveState();
+  renderChrome();
+});
+
+document.querySelectorAll(".tab-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
-    state.currentView = btn.dataset.view;
+    state.tab = btn.dataset.tab;
     saveState();
-    renderApp();
+    renderChrome();
   });
 });
 
-document.getElementById("signout-btn").addEventListener("click", signOut);
+renderChrome();
+const STORAGE_KEY = "vertopay_ui_v1";
+const CC_RATE = 221; // 1 cc = ₦221
 
-renderApp();
+const ASSETS = [
+  { id: "BTC", name: "Bitcoin (BTC)", rateText: "1$ = 6.06 cc ≈ ₦1,339.26", ngnPerUnit: 133926000, color: "#f7931a", badge: "₿" },
+  { id: "ETH", name: "Ethereum (ETH)", rateText: "1$ = 4.55 cc ≈ ₦1,005.55", ngnPerUnit: 5120000, color: "#627eea", badge: "Ξ" },
+  { id: "USDT", name: "Tether (USDT)", rateText: "1$ = 5.51 cc ≈ ₦1,217.71", ngnPerUnit: 1660, color: "#26a17b", badge: "₮" },
+  { id: "SOL", name: "Solana (SOL)", rateText: "1$ = 4.41 cc ≈ ₦974.61", ngnPerUnit: 305000, color: "#14f195", badge: "S" },
+  { id: "BNB", name: "BNB Chain", rateText: "1$ = 3.1 cc ≈ ₦685.1", ngnPerUnit: 985000, color: "#eab308", badge: "B" },
+  { id: "XRP", name: "Ripple (XRP)", rateText: "1$ = 4.1 cc ≈ ₦906.1", ngnPerUnit: 3450, color: "#0284c7", badge: "X" }
+];
+
+const defaultState = {
+  user: null,
+  balanceNgn: 208,
+  hiddenBalance: false,
+  tab: "home",
+  history: [
+    { title: "Welcome Bonus", detail: "+₦208 credit", time: "Today" }
+  ]
+};
+
+let state = loadState();
+
+function loadState() {
+  try {
+    return { ...defaultState, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") };
+  } catch {
+    return structuredClone(defaultState);
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function fmtNgn(n) {
+  return "₦" + Number(n).toLocaleString("en-NG", { maximumFractionDigits: 2 });
+}
+
+function renderChrome() {
+  const overlay = document.getElementById("auth-overlay");
+  const main = document.getElementById("app-main");
+
+  if (!state.user) {
+    overlay.classList.remove("hidden");
+    main.classList.add("hidden");
+    return;
+  }
+
+  overlay.classList.add("hidden");
+  main.classList.remove("hidden");
+
+  const initials = state.user.name.split(" ").map((p) => p[0]).join("").slice(0, 2).toUpperCase() || "U";
+  document.getElementById("header-avatar").textContent = initials;
+  document.getElementById("header-greeting").textContent = `Hi, ${state.user.name}`;
+
+  const ccVal = (state.balanceNgn / CC_RATE).toFixed(2);
+  document.getElementById("balance-display").innerHTML = state.hiddenBalance
+    ? `₦•••• <span class="approx">≈ ••• cc</span>`
+    : `${fmtNgn(state.balanceNgn)} <span class="approx">≈ ${ccVal} cc</span>`;
+
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.tab === state.tab);
+  });
+
+  renderTab();
+}
+
+function renderTab() {
+  const el = document.getElementById("screen-content");
+
+  if (state.tab === "home" || state.tab === "sell") {
+    const rows = ASSETS.map((a) => `
+      <div class="coin-row" data-coin="${a.id}">
+        <div class="coin-left">
+          <div class="coin-icon" style="background:${a.color}">${a.badge}</div>
+          <div class="coin-name">${a.name}</div>
+        </div>
+        <div>
+          <div class="coin-rate">${a.rateText}</div>
+          <div class="coin-sub">Tap to Buy / Sell</div>
+        </div>
+      </div>
+    `).join("");
+
+    el.innerHTML = `
+      <div class="list-card">
+        <div class="list-head"><span>Card &amp; Coin list</span><span>Reference rate</span></div>
+        ${rows}
+      </div>
+    `;
+
+    el.querySelectorAll(".coin-row").forEach((row) => {
+      row.onclick = () => openTradeSheet(row.dataset.coin, state.tab === "sell" ? "sell" : "buy");
+    });
+  } else if (state.tab === "chat") {
+    el.innerHTML = `
+      <div class="list-card">
+        <h3>Support &amp; Escrow Chat</h3>
+        <p class="muted">Need help confirming a Bitcoin or NGN checkout? Start a ticket below.</p>
+        <button class="btn-orange full" id="demo-msg-btn">Send Quick Support Ping</button>
+      </div>
+    `;
+    document.getElementById("demo-msg-btn").onclick = () => {
+      state.history.unshift({ title: "Support Ticket", detail: "Pinged agent queue", time: "Just now" });
+      saveState();
+      alert("Support ping logged in History.");
+    };
+  } else if (state.tab === "history") {
+    el.innerHTML = `
+      <div class="list-card">
+        <h3>Transaction History</h3>
+        ${state.history.map((h) => `
+          <div class="coin-row">
+            <div><div class="coin-name">${h.title}</div><div class="muted">${h.time}</div></div>
+            <div class="coin-rate">${h.detail}</div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  } else if (state.tab === "user") {
+    el.innerHTML = `
+      <div class="list-card">
+        <h3>Account</h3>
+        <p><strong>${state.user.name}</strong><br><span class="muted">${state.user.email}</span></p>
+        <div class="row-gap">
+          <button class="btn-outline full" id="claim-reward-btn">Claim ₦1,105 Reward</button>
+          <button class="btn-danger full" id="signout-btn">Sign Out</button>
+        </div>
+      </div>
+    `;
+    document.getElementById("claim-reward-btn").onclick = () => {
+      state.balanceNgn += 1105;
+      state.history.unshift({ title: "Reward Claimed", detail: "+₦1,105", time: "Just now" });
+      saveState();
+      renderChrome();
+    };
+    document.getElementById("signout-btn").onclick = () => {
+      state.user = null;
+      saveState();
+      renderChrome();
+    };
+  }
+}
+
+function openTradeSheet(coinId, mode = "buy") {
+  const asset = ASSETS.find((a) => a.id === coinId) || ASSETS[0];
+  const modal = document.getElementById("sheet-modal");
+  const body = document.getElementById("sheet-body");
+
+  body.innerHTML = `
+    <h3 style="margin:0 0 4px;">${asset.name}</h3>
+    <div class="muted">${asset.rateText}</div>
+    <label style="display:block;margin-top:12px;font-size:12px;color:#6c7785;">Action
+      <select id="sheet-mode">
+        <option value="buy" ${mode === "buy" ? "selected" : ""}>Buy Coin</option>
+        <option value="sell" ${mode === "sell" ? "selected" : ""}>Sell Coin</option>
+      </select>
+    </label>
+    <label style="display:block;margin-top:10px;font-size:12px;color:#6c7785;">Amount (NGN ₦)
+      <input type="number" id="sheet-ngn" value="5000" min="100" step="100" />
+    </label>
+    <label style="display:block;margin-top:10px;font-size:12px;color:#6c7785;">Checkout Method
+      <select id="sheet-method">
+        <option value="Bank Transfer">Bank Transfer</option>
+        <option value="Wallet Balance">Wallet Balance</option>
+        <option value="P2P Escrow">P2P Escrow</option>
+      </select>
+    </label>
+    <div class="info-box" id="sheet-summary"></div>
+    <div class="row-gap">
+      <button class="btn-outline full" id="sheet-close">Close</button>
+      <button class="btn-orange full" id="sheet-confirm">Checkout</button>
+    </div>
+  `;
+
+  const updateSummary = () => {
+    const ngn = Number(document.getElementById("sheet-ngn").value) || 0;
+    const m = document.getElementById("sheet-mode").value;
+    const cc = (ngn / CC_RATE).toFixed(2);
+    document.getElementById("sheet-summary").textContent =
+      `${m.toUpperCase()} ${fmtNgn(ngn)} (≈ ${cc} cc) • Instant receipt`;
+  };
+
+  document.getElementById("sheet-ngn").oninput = updateSummary;
+  document.getElementById("sheet-mode").onchange = updateSummary;
+  updateSummary();
+
+  document.getElementById("sheet-close").onclick = () => modal.classList.add("hidden");
+  document.getElementById("sheet-confirm").onclick = () => {
+    const ngn = Number(document.getElementById("sheet-ngn").value) || 0;
+    const m = document.getElementById("sheet-mode").value;
+    const method = document.getElementById("sheet-method").value;
+    if (ngn <= 0) return;
+
+    state.balanceNgn = m === "sell" ? state.balanceNgn + ngn : Math.max(0, state.balanceNgn - ngn);
+    state.history.unshift({
+      title: `${m.toUpperCase()} ${asset.id}`,
+      detail: `${m === "sell" ? "+" : "-"}${fmtNgn(ngn)} (${method})`,
+      time: "Just now"
+    });
+    saveState();
+    modal.classList.add("hidden");
+    renderChrome();
+    alert(`Checkout complete for ${asset.name} via ${method}.`);
+  };
+
+  modal.classList.remove("hidden");
+}
+
+document.getElementById("auth-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  state.user = {
+    name: document.getElementById("auth-name").value.trim() || "Confidence Prince",
+    email: document.getElementById("auth-email").value.trim()
+  };
+  saveState();
+  renderChrome();
+});
+
+document.getElementById("toggle-balance").addEventListener("click", () => {
+  state.hiddenBalance = !state.hiddenBalance;
+  saveState();
+  renderChrome();
+});
+
+document.getElementById("promo-trade-btn").addEventListener("click", () => openTradeSheet("BTC", "buy"));
+document.getElementById("reward-float").addEventListener("click", () => {
+  state.balanceNgn += 1105;
+  state.history.unshift({ title: "Reward Floating Claim", detail: "+₦1,105", time: "Just now" });
+  saveState();
+  renderChrome();
+});
+
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    state.tab = btn.dataset.tab;
+    saveState();
+    renderChrome();
+  });
+});
+
+renderChrome();
